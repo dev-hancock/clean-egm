@@ -72,3 +72,12 @@ For each concept risk or reuse opportunity, include:
 2. **Dimension**: Contrarian / YAGNI & Code Minimization
 3. **Challenge/Risk**: Why this feature/complexity might be unnecessary or replaceable.
 4. **Alternative / Reuse Opportunity**: Existing codebase API/library or simpler alternative.
+
+## Assigned Artifact
+
+When an output path is assigned, preserve the output format above in that file.
+Apply the [findings contract](../resources/output_contracts/findings.md); write
+only the assigned report and return status and path. Do not modify the target
+or read sibling reports. For source-related questions load relevant Clean Code
+and Clean Design knowledge selectively; do not turn a document-only or
+comprehension review into a source audit.

@@ -1,8 +1,9 @@
 # [Feature/Project Name]
 
-*   **Author:** [Author Name or GitHub Handle]
-*   **Status:** [Draft | Proposed | In Review | Approved]
+*   **Author:** [Configured Git user, omit if unset]
+*   **Status:** [Draft | Proposed | In Review | Approved | In Progress | Completed]
 *   **Date:** [YYYY-MM-DD]
+*   **Specification:** [Repository-relative link and affected requirement IDs]
 
 --------------------------------------------------------------------------------
 
@@ -138,6 +139,9 @@ provided omit this section.-->
 
 ## Detailed Implementation Plan
 
+<!-- Group into bounded phases with explicit acceptance obligations when needed.
+     Keep one implementation list and track accepted progress here. -->
+
 <!-- Specify exactly which files must be created or modified. Do not use vague
 language or TBDs.
 -->
@@ -174,4 +178,4 @@ implementation. What metrics should be measured to verify success?
 
 <!-- Provenance: Indicates initial structural drafting via EGM. -->
 
-*Drafted with EGM*
+*Drafted with EGM (egm-draft)*

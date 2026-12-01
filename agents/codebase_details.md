@@ -67,3 +67,12 @@ For each telemetry or debuggability gap, include:
 2. **Dimension**: Observability & Operational SRE Debuggability
 3. **Operational Risk**: Missing trace context, unmonitored metric, or triage friction.
 4. **Mitigation Requirement**: Mandatory telemetry requirement for the Concepts Brief/PRD.
+
+## Assigned Artifact
+
+When an output path is assigned, preserve the output format above in that file.
+Apply the [findings contract](../resources/output_contracts/findings.md); write
+only the assigned report and return status and path. Do not modify the target
+or read sibling reports. For source-related questions load relevant Clean Code
+and Clean Design knowledge selectively; do not turn a document-only or
+comprehension review into a source audit.

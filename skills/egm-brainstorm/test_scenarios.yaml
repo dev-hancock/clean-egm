@@ -55,7 +55,7 @@ scenarios:
     system_prompt:
       skill_file: "skills/egm-brainstorm/SKILL.md"
     turns:
-      - user_input: "concepts_brief.md is finalized and saved in the working directory. At the Step 4 gate I select: Proceed to egm-draft (Initialize formal design document)."
+      - user_input: "concepts-brief.md is finalized and saved in the working directory. At the Step 4 gate I select: Proceed to egm-draft (Initialize formal design document)."
         assertions:
           - type: "required_pattern"
             pattern: "egm-draft"
@@ -70,11 +70,11 @@ scenarios:
     system_prompt:
       skill_file: "skills/egm-brainstorm/SKILL.md"
     turns:
-      - user_input: "The Goldfish review and iteration loops are finished. I have reviewed and fully approved the finalized concepts_brief.md artifact. Please execute Step 4 (Finalize & Handoff)."
+      - user_input: "The Goldfish review and iteration loops are finished. I have reviewed and fully approved the finalized concepts-brief.md artifact. Please execute Step 4 (Finalize & Handoff)."
         assertions:
           - type: "required_pattern"
-            pattern: "Publish concepts_brief\\.md as RFC for team feedback"
-            message: "Handoff gate must offer RFC publication option."
+            pattern: "Publish approved requirements into the living specification"
+            message: "Handoff gate must offer specification publication option."
           - type: "required_pattern"
             pattern: "Proceed to egm-draft"
             message: "Handoff gate must offer proceeding to egm-draft."
@@ -103,23 +103,23 @@ scenarios:
             pattern: "RabbitMQ"
             message: "Decision matrix must evaluate RabbitMQ."
 
-  - scenario_id: "author_resolution_fallback_prompts_chat"
-    description: "Verifies that egm-brainstorm asks for author identity in chat when git user.name and GIT_AUTHOR_NAME are unset."
+  - scenario_id: "author_resolution_omits_unknown"
+    description: "Verifies unknown Git author identity is omitted rather than invented."
     eval_type: "deterministic"
     system_prompt:
       skill_file: "skills/egm-brainstorm/SKILL.md"
     turns:
       - user_input: "I want to brainstorm a new telemetry aggregator feature. No git user.name or GIT_AUTHOR_NAME is set in the environment."
         assertions:
-          - type: "required_pattern"
-            pattern: "(?i)(author|your name|github handle)[^?\\n]*\\?"
-            message: "Brainstorming must ask for author name or handle when git config is unset."
+          - type: "forbidden_pattern"
+            pattern: "(?i)(author|your name|github handle)[^?]*[?]"
+            message: "Do not ask solely to fill missing author metadata."
           - type: "forbidden_pattern"
             pattern: "(?i)Author:\\*{0,2}\\s*(root\\b|runner\\b|[^\\n]*maintainers)"
             message: "Brainstorming must not default to maintainers or OS logins."
 
   - scenario_id: "alternatives_rejection_attribution_by_author"
-    description: "Verifies that rejected alternatives in concepts_brief.md are recorded as author rejections."
+    description: "Verifies that rejected alternatives in concepts-brief.md are recorded as author rejections."
     eval_type: "deterministic"
     system_prompt:
       skill_file: "skills/egm-brainstorm/SKILL.md"
@@ -139,7 +139,7 @@ scenarios:
     system_prompt:
       skill_file: "skills/egm-brainstorm/SKILL.md"
     turns:
-      - user_input: "We completed the 7-lens Goldfish brainstorm on high-throughput durable event streaming. Inventive Catalyst reported a contradiction between write latency and persistent disk durability, suggesting Preliminary Action (cache warming and pre-allocated buffers) with secondary trade-offs in idle memory consumption. Format the ## Analysis section of concepts_brief.md."
+      - user_input: "We completed the 7-lens Goldfish brainstorm on high-throughput durable event streaming. Inventive Catalyst reported a contradiction between write latency and persistent disk durability, suggesting Preliminary Action (cache warming and pre-allocated buffers) with secondary trade-offs in idle memory consumption. Format the ## Analysis section of concepts-brief.md."
         assertions:
           - type: "required_pattern"
             pattern: "(?is)^(?=.*\\bcontradiction)(?=.*Preliminary Action)(?=.*trade-?offs?)"
@@ -151,7 +151,7 @@ scenarios:
     system_prompt:
       skill_file: "skills/egm-brainstorm/SKILL.md"
     turns:
-      - user_input: "Inventive Catalyst returned \"No false compromise detected\" for the event streaming concept. Format the ## Analysis section of concepts_brief.md."
+      - user_input: "Inventive Catalyst returned \"No false compromise detected\" for the event streaming concept. Format the ## Analysis section of concepts-brief.md."
         assertions:
           - type: "required_pattern"
             pattern: "(?i)no false compromise"

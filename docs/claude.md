@@ -185,3 +185,11 @@ Local testing with `claude --plugin-dir` is supported in Claude Code only.
 References: [plugin paths](https://code.claude.com/docs/en/plugins-reference),
 [skill invocation](https://code.claude.com/docs/en/skills), and
 [subagent context and tools](https://code.claude.com/docs/en/sub-agents).
+
+
+> **Clean EGM extension:** Use the [session and project-document rules](clean-egm.md)
+> for the integrated workflow. They replace shared artifact filenames and
+> working-directory defaults, not host permission restrictions. If this adapter
+> cannot provide fresh write-capable workers or the required verification tools,
+> report that limitation; do not substitute parent-authored reviews. The integrated
+> extension targets Copilot; other host execution has not been calibrated.

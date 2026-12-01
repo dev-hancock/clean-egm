@@ -213,3 +213,11 @@ Propose any Grok Bot implementation separately after these checks.
 Disable the local EGM plugin in Cursor.
 Remove only the candidate folder that you created, then reload Cursor.
 Retain workspace artifacts and verification evidence.
+
+
+> **Clean EGM extension:** Use the [session and project-document rules](clean-egm.md)
+> for the integrated workflow. They replace shared artifact filenames and
+> working-directory defaults, not host permission restrictions. If this adapter
+> cannot provide fresh write-capable workers or the required verification tools,
+> report that limitation; do not substitute parent-authored reviews. The integrated
+> extension targets Copilot; other host execution has not been calibrated.

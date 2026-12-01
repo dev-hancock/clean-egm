@@ -14,5 +14,5 @@ When evaluating or exploring `egm-brainstorm` interactively in chat, verify:
     UX Ergonomics, Migration & Compatibility, Observability & SRE, Tech Debt & Maintenance,
     Inventive Catalyst).
 -   **Step 3 & 4 (Concepts Brief Deliverable & Handoff):** Compiles and saves the
-    synthesized `concepts_brief.md` artifact for user review and handoff to
+    synthesized `concepts-brief.md` artifact for user review and handoff to
     `/egm-draft`.

@@ -65,3 +65,12 @@ For each framing or scope ambiguity, include:
 2. **Dimension**: Objective Framing & Scope Precision
 3. **Ambiguity Description**: Subjective claim, vague buzzword, or unmeasurable goal.
 4. **Refinement Requirement**: Mandatory precision requirement for the Concepts Brief/PRD.
+
+## Assigned Artifact
+
+When an output path is assigned, preserve the output format above in that file.
+Apply the [findings contract](../resources/output_contracts/findings.md); write
+only the assigned report and return status and path. Do not modify the target
+or read sibling reports. For source-related questions load relevant Clean Code
+and Clean Design knowledge selectively; do not turn a document-only or
+comprehension review into a source audit.

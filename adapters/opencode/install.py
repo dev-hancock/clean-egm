@@ -21,7 +21,7 @@ REVIEWERS = (
 def name(path: Path) -> str:
     """Read the canonical name without a runtime YAML dependency."""
     header = path.read_text(encoding="utf-8").split("---", 2)[1]
-    match = re.search(r"^name: (egm-[a-z-]+)$", header, re.MULTILINE)
+    match = re.search(r"^name: (egm-[a-z-]+|clean-code|clean-design)$", header, re.MULTILINE)
     if not match:
         raise ValueError(f"Missing canonical name: {path}")
     return match[1]
@@ -91,7 +91,7 @@ def install(destination: Path) -> Path:
             "*": "ask",
             "read": {"*": "allow", "*.env": "ask", "*.env.*": "ask", "*.env.example": "allow"},
             "glob": "allow", "grep": "allow",
-            "skill": {"*": "deny", "egm-*": "allow"},
+            "skill": {"*": "deny", "egm-*": "allow", "clean-code": "allow", "clean-design": "allow"},
             "task": {"*": "deny", **{key: "allow" for key in agents}},
             "external_directory": {"*": "ask", f"{bundle}/**": "allow"},
         },
@@ -102,11 +102,14 @@ def install(destination: Path) -> Path:
         "target, standards, and selected reading list, not conversation history. "
         "Stop if delegation or a required completion is missing. "
         "When running brainstorm before draft, complete all seven brainstorm "
-        "reviewers and synthesize their findings into concepts_brief.md before drafting. "
+        "reviewers and use the session concepts-brief.md before drafting. "
         "In review, write each completed stage report before starting the next stage. "
-        "Before Step 8, verify zoom_out_report.md exists in the artifact directory "
+        "Before Step 8, verify the exact Stage5Report exists in the bound session "
         "and pass its absolute path to the reviewer; stop if it is missing. "
-        "Write reports yourself. Preserve every human approval gate.",
+        "This adapter is upstream read-only transport. It cannot execute the integrated "
+        "artifact-writing Goldfish or acceptance route unless the host exposes suitable "
+        "isolated workers. Do not fall back to parent-authored reports or bypass permissions. "
+        "Preserve every human approval gate.",
     }
     skills = destination / "skills"
     skills.mkdir()
@@ -114,6 +117,8 @@ def install(destination: Path) -> Path:
     for skill in sorted((bundle / "skills").glob("*/SKILL.md")):
         skill_name = name(skill)
         (skills / skill_name).symlink_to(skill.parent, target_is_directory=True)
+        if skill_name in {"clean-code", "clean-design"}:
+            continue  # discoverable knowledge, not a workflow command
         commands[skill_name] = {
             "description": f"Run {skill_name} (experimental)",
             "agent": "egm",

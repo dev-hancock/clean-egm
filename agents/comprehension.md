@@ -67,3 +67,12 @@ For each UX or ergonomics issue, include:
 2. **Dimension**: UX & Developer Ergonomics
 3. **Usability Friction**: Non-intuitive API/CLI contract, vague error behavior, or high cognitive load.
 4. **Ergonomic Requirement**: Mandatory UX/ergonomics standard for the Concepts Brief/PRD.
+
+## Assigned Artifact
+
+When an output path is assigned, preserve the output format above in that file.
+Apply the [findings contract](../resources/output_contracts/findings.md); write
+only the assigned report and return status and path. Do not modify the target
+or read sibling reports. For source-related questions load relevant Clean Code
+and Clean Design knowledge selectively; do not turn a document-only or
+comprehension review into a source audit.

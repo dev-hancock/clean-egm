@@ -11,6 +11,8 @@ description: >-
 
 # Goldfish Review: Resolve
 
+**Session:** Apply the **Session Artifacts** section of [execution instructions](../../resources/execution_instructions.md) before creating or consuming internal files. Use the bound session and assigned round paths throughout; do not search other sessions. Apply **Artifact Handover (Goldfish Isolation)** for delegated reports.
+
 When running in Codex or ChatGPT Work, first read [Codex integration](../../docs/codex.md).
 In Claude Code or Cowork, read `${CLAUDE_PLUGIN_ROOT}/docs/claude.md` first.
 
@@ -33,8 +35,7 @@ The caller or orchestration driver provides exactly these parameters:
 
 *   **`TargetFile`**: Absolute or relative path to target document.
 *   **`LineRange`**: Exact line numbers (or `full file`).
-*   **`FindingsList`**: Aggregated flat list of findings from Goldfish
-    reviewers.
+*   **`FindingsList`**: Exact consolidated report path (or an explicitly supplied findings list).
 
 ## Execution Workflow
 
@@ -49,7 +50,7 @@ The caller or orchestration driver provides exactly these parameters:
         the user's response after each turn. Once all inputs are specified,
         display the final setup and verify the user is ready to continue.
 
-2.  Read `TargetFile` at `LineRange` by reading it and parse the `FindingsList`.
+2.  Read `TargetFile` at `LineRange` by reading it and read the exact `FindingsList` artifact if not already in context. Preserve its original IDs, evidence and uncertainty. Do not overwrite the source report.
 
 ### Step 2: Evaluate & Categorize
 
@@ -84,18 +85,20 @@ Apply these rules:
 ### Step 3: Report Fixes
 
 Construct the final report and save it named
-`goldfish_review_report.md` in the working directory (or your harness's artifact directory, if it has one)
+`resolution.md` in the assigned review round (allocate a distinct resolution round if already present)
 using your file-writing tool. Use this layout:
 
 ```markdown
 # Goldfish Annotated Review Report
 
 **Target:** `[TargetFile]` (`[LineRange]`)
+**Source report:** `[FindingsList path]`
 
 ## Prioritized Findings & AI Suggestions
 
 {{range findings, ordered by Severity}}
 ### [Issue 1] [`[ReviewerPersona]`] - Severity: [Blocker | Major | Nit]
+*   **Original Finding:** [Report path and finding ID]
 *   **Affected Scope:** [Lines Start-End]([RelativePath]#L[Start]-L[End]) ([Sub-header])
 *   **Discrepancy Description:** [copied from FindingsList]
 *   **Rationale:** [copied from FindingsList]
@@ -113,10 +116,10 @@ If any finding is `ESCALATE`, list those findings first in the chat message.
 They need the user's knowledge, not only approval.
 
 Before proceeding, output a visible chat message to the user: *"I have compiled
-the audit findings into `goldfish_review_report.md`. Please review the findings there and choose how you would like to
+the audit findings into `resolution.md`. Please review the findings there and choose how you would like to
 proceed:
 
--   **Comment directly on the file**: Review `goldfish_review_report.md` in
+-   **Comment directly on the file**: Review `resolution.md` in
     chat or the file and leave comments/edits to approve, reject, or contest
     specific items.
 -   **Auto accept**: Reply "auto accept" to batch-apply all proposed fixes
@@ -181,7 +184,7 @@ Interpret the user's action/response as follows:
 
 1.  **Re-verify Lines**: If changes were made to `TargetFile`, verify that the
     file remains structurally coherent and valid markdown.
-2.  Mark the report as resolved (add a `Status: resolved` line at the top).
+2.  Update only the resolution artifact with actual dispositions and remaining findings. Mark resolved only when all applicable decisions are recorded; never change original reviewer reports or imply unresolved issues are accepted.
 3.  **Handoff**: Exit cleanly back to the caller (such as `egm-review-loop`)
     with the count of accepted fixes, contested items, escalated items,
     declined items, and remaining unaddressed issues.

@@ -43,6 +43,9 @@ def test_install_preserves_resources_and_native_contract(tmp_path: Path) -> None
         alias = Path(config["skills"]["paths"][0]) / key
         assert alias.resolve() == destination / "bundle/skills" / skill.parent.name
         assert (alias / "SKILL.md").read_bytes() == skill.read_bytes()
+        if key in {"clean-code", "clean-design"}:
+            assert key not in config["command"]
+            continue
         command = config["command"][key]
         assert command["agent"] == "egm"
         assert str(alias.resolve() / "SKILL.md") in command["template"]
@@ -84,7 +87,7 @@ def test_stage_required_reports_preserve_context_boundary(tmp_path: Path) -> Non
     config = json.loads(ADAPTER["install"](destination).read_text())
     bundle = destination / "bundle"
     canonical = (bundle / "skills/egm-review/SKILL.md").read_text()
-    assert "include `zoom_out_report.md` path in" in canonical
+    assert "include the exact `Stage5Report` path in" in canonical
     guide = " ".join((bundle / "docs/opencode.md").read_text().split())
     prompt = config["agent"]["egm-zoom-out"]["prompt"]
     for instructions in (prompt, guide):

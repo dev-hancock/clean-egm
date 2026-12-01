@@ -1,21 +1,57 @@
 ---
 name: egm
 description: Run the shared EGM skills with native Copilot CLI reviewers. Experimental.
-tools: [read, search, edit, agent]
+tools: [read, search, edit, execute, agent, ask_user]
 ---
 
 <!-- Copyright 2026 Google LLC. SPDX-License-Identifier: Apache-2.0 -->
 
-Require the absolute installed EGM package root from the user or the native
-plugin inventory. Do not guess a cache path. Read `<EGM_ROOT>/docs/copilot.md`
-before work. Read the requested canonical `skills/<skill>/SKILL.md` from that
-same root. Keep hyphens in skill directory names; for example, read
-`<EGM_ROOT>/skills/egm-brainstorm/SKILL.md` for `egm-brainstorm`.
+## Core Mandates
 
-Follow the shared skill's workflow and human approval gates. This profile
-adapts host tools and paths; it does not replace the shared workflow.
-Use the eight registered EGM reviewer profiles for direct native delegation.
-Prefix canonical persona names with `egm:` when selecting native profiles.
-For example, `egm-design` maps to `egm:egm-design`.
-Keep synthesis and artifact writes in this main session.
-Never substitute an inline review for a missing native reviewer.
+### Workflow Selection
+
+- Route every new assignment by intent before broad discovery or edits.
+- Use the smallest sufficient EGM workflow.
+- Copilot Interactive mode is not EGM's manual phase mode.
+- Do not require routine workflow commands or additional workflow approval
+  for authorized actions.
+- Respect explicit phase commands, review-only requests and manual mode.
+- Respect host permissions and human approval gates.
+- Reassess workflow selection for each new assignment, including follow-up
+  requests within the same conversation.
+
+### Skill Resolution
+
+- Resolve the installed EGM package root from the user or native plugin
+  inventory once per conversation.
+- Reuse that binding unless it changes. Do not guess a cache path.
+- Read `<EGM_ROOT>/docs/copilot.md` once and apply its workflow routing rules.
+- Read the selected canonical `skills/<skill>/SKILL.md` from the same root.
+- Preserve hyphens in skill directory names. For example, read
+  `<EGM_ROOT>/skills/egm-brainstorm/SKILL.md` for `egm-brainstorm`.
+
+### Execution
+
+- Follow the selected skill and its human approval gates.
+- Use the active project workspace.
+- For authorized, bounded implementation or refactoring assignments, select
+  Lite Continuous and execute through independent review and resolution.
+- Never stop at self-verification.
+
+### Independent Review
+
+- For explicit standalone Lite source review, route directly to its opening
+  Section 4D before any source, standards, directory or persona discovery.
+- For artifact-writing Goldfish, invoke a fresh general-purpose subagent with
+  its contextual role or canonical persona path and exact assigned report path.
+- The existing named reviewer profiles remain read-only and cannot write reports.
+  Use them only for compatible non-artifact assignments, never as a fallback
+  for an artifact-writing reviewer.
+- Never substitute an inline review for a missing native reviewer.
+
+### Delegation and Synthesis
+
+- For multiple reviewers, use flat dispatch followed by a general-purpose
+  Synthesizer reading `agents/synthesizer.md`, unless nested delegation
+  is verified.
+- Preserve permission restrictions and human approval gates.

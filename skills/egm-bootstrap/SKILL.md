@@ -7,6 +7,8 @@ description: Bootstrap directory README.md files across a repository subtree.
 
 # EGM Peanuts and Hay Bootstrap (`egm-bootstrap`)
 
+**Session:** Apply the **Session Artifacts** section of the shared execution instructions referenced below before creating or consuming internal files. Use the bound session and assigned round paths throughout; do not search other sessions. Apply **Artifact Handover (Goldfish Isolation)** for delegated reports.
+
 When running in Codex or ChatGPT Work, first read [Codex integration](../../docs/codex.md).
 In Claude Code or Cowork, read `${CLAUDE_PLUGIN_ROOT}/docs/claude.md` first.
 
@@ -82,7 +84,7 @@ If `is_worker` is `true`, jump to **Step 4** for `sub_tree_root`. Otherwise run 
 
 ### Step 5: Root Compilation & Termination (Root Orchestrator)
 
-1.  **Collect Worker Payloads**: Merge `subtree_index` JSON results. On worker timeout/failure, insert `[Subtree Root] (Documentation failed / Subagent execution timeout)` in the root index and continue.
+1.  **Collect Worker Payloads**: Merge `subtree_index` JSON results using the existing worker schema (structured scout payload, not a review report). On worker timeout/failure, insert `[Subtree Root] (Documentation failed / Subagent execution timeout)` in the root index and continue.
 2.  **Intermediate Directories**: Read [README templates](references/templates.md) if not already loaded, and document intermediate folders between `path` and partition roots bottom-up using the **Intermediate Blueprint** template and valid relative links.
 3.  **Root Contract (`path`)**: Always classify `path` as **Repository Root (Blueprint / Hay)** using the **Repository Root Blueprint Template**, rolling up all top-level subdirectory boundaries. Preserve existing top title/metadata/overview via Correction Policy if `target_filename` exists. If `path` has direct source files, scout them via `goldfish-explorer` into `## Local Interface & Invariants`. Ensure root diagrams reflect only verified sync/async boundaries, operations, and stores from `subtree_index`, then write `target_filename`.
 4.  **Final Correctness Verification (CRITICAL)**: Re-read **every** created or modified contract file in `subtree_index` (including all child packages) and verify:
@@ -93,4 +95,8 @@ If `is_worker` is `true`, jump to **Step 4** for `sub_tree_root`. Otherwise run 
     *   `question`: `"Do you want to run the EGM Drift Report on the generated contract updates to check for consistency with the codebase?"`
     *   `options`: `["(Recommended) Yes, run drift report on modified contracts", "No, skip drift review"]`
     If selected, run [egm-drift-report](../egm-drift-report/SKILL.md) over modified contracts to check both missing code coverage and doc-to-code hallucinations (verifying every documented method, route, enum, database table, and invariant against local source files and recording discrepancies in the drift report for human triage).
-6.  Terminate cleanly.
+6.  Preserve project-owned specifications and work items. If the user explicitly
+    requests project documentation setup, establish `docs/specifications/` and
+    `docs/work-items/` using existing conventions and an approved ignore rule
+    for `.egm/`. Do not fabricate specifications, work items, or approval.
+    Terminate cleanly.

@@ -51,8 +51,13 @@ def test_runtime_bundle_is_complete_and_reproducible(
   with zipfile.ZipFile(archive) as bundle:
     assert bundle.testzip() is None
     names = set(bundle.namelist())
-    assert len([p for p in names if p.endswith("/SKILL.md")]) == 8
-    for skill in source.glob("skills/*/SKILL.md"):
+    assert len([p for p in names if p.endswith("/SKILL.md")]) == 10
+    for knowledge in ("clean-code", "clean-design"):
+      for path in (source / "skills" / knowledge).rglob("*.md"):
+        assert path.relative_to(source).as_posix() in names
+    assert "resources/output_contracts/acceptance.md" in names
+    assert "skills/egm-lite/references/resolution.md" in names
+    for skill in source.glob("skills/egm-*/SKILL.md"):
       prefix = skill.parent.relative_to(source)
       metadata = yaml.safe_load(bundle.read((prefix / "agents/openai.yaml").as_posix()))
       interface = metadata["interface"]

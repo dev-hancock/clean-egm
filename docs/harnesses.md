@@ -185,3 +185,11 @@ support for another harness:
 3. Verify that `/egm-brainstorm`, `/egm-draft`, and `/egm-review` run end to end,
    and attach verification notes or execution transcripts in your Pull Request description
    (as outlined in the [Pull Request Template](https://github.com/google/elephant-goldfish-model/blob/main/.github/PULL_REQUEST_TEMPLATE.md)).
+
+
+> **Clean EGM extension:** Use the [session and project-document rules](clean-egm.md)
+> for the integrated workflow. They replace shared artifact filenames and
+> working-directory defaults, not host permission restrictions. If this adapter
+> cannot provide fresh write-capable workers or the required verification tools,
+> report that limitation; do not substitute parent-authored reviews. The integrated
+> extension targets Copilot; other host execution has not been calibrated.

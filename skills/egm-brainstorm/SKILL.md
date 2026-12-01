@@ -12,6 +12,8 @@ description: >-
 
 # EGM Brainstorm: Interactive Multi-Lens Ideation & Refinement
 
+**Session:** Apply the **Session Artifacts** section of [execution instructions](../../resources/execution_instructions.md) before creating or consuming internal files. Use the bound session and assigned round paths throughout; do not search other sessions. Apply **Artifact Handover (Goldfish Isolation)** for delegated reports.
+
 When running in Codex or ChatGPT Work, first read [Codex integration](../../docs/codex.md).
 In Claude Code or Cowork, read `${CLAUDE_PLUGIN_ROOT}/docs/claude.md` first.
 
@@ -21,7 +23,7 @@ This skill acts as the upstream conversational brainstorming engine for the
 Elephant-Goldfish Model (EGM). It turns "half-baked" or raw concepts into
 hypotheses by combining **interactive clarifying questions** with an automated
 **Goldfish review**. The outcome is an iteratively refined RFC summary
-(`concepts_brief.md`) that leads directly into `/egm-draft` or review with
+(`concepts-brief.md`) that leads directly into `/egm-draft` or review with
 peers.
 
 ## Delegation
@@ -40,8 +42,7 @@ If your harness has no subagent tool, stop and tell the user: a review in the sa
 1.  **Artifact-First Delivery (MANDATORY)**: You are **STRICTLY FORBIDDEN** from
     presenting large proposals, drafts, brainstorm summaries, or briefs directly
     in the chat pane. You **MUST** write/update them directly to a file (e.g.,
-    `./concepts_brief.md` in the working directory or your harness's artifact
-    directory, if it has one) using your file-writing tool and notify the user
+    `brainstorm/concepts-brief.md` in the bound session) using your file-writing tool and notify the user
     in the chat with a clean link to the file.
 2.  **Multi-Turn Open-Ended Clarification & Readiness Gate**: You **MUST** drill
     down into the concept through open-ended plain-text questions across
@@ -105,8 +106,8 @@ If your harness has no subagent tool, stop and tell the user: a review in the sa
 
 1.  **Check for Concept Foundation & Author Identity**: Verify if the user provided an initial
     feature idea or concept prompt. If missing, prompt the user to describe what
-    they want to brainstorm. Resolve the brief's `Author` from `git config user.name`,
-    then `GIT_AUTHOR_NAME`; if neither is set, ask in chat.
+    they want to brainstorm. Resolve the brief's `Author` from `git config --get user.name`
+    in the active project; omit Author if unset.
 2.  **Iterative Problem Drilling (Multi-Turn Chat)**: Do **NOT** rush into
     launching subagents after a single response. Continue asking targeted,
     open-ended clarifying questions across multiple chat turns as needed until
@@ -159,31 +160,25 @@ If your harness has no subagent tool, stop and tell the user: a review in the sa
 
 ### Step 2: Goldfish Review & Synthesis
 
-1.  **Delegate to Synthesizer Subagent**: Spawn the intermediate
-    **`egm-synthesizer`** agent (or parallel Goldfish subagents across the 7
-    specialized lenses if your harness cannot nest subagents):
-    *   Subagent: `egm-synthesizer` (`agents/synthesizer.md`)
-    *   `Prompt`: >- Conduct multi-lens brainstorm for feature concept:
-        `[AnchoredFeatureHypothesis]`. Mode: `BRAINSTORM`. Reviewers:
-        `[egm-design, egm-codebase-details, egm-zoom-out, egm-comprehension,
-        egm-implementation-readiness, egm-structural, egm-inventive-catalyst]`.
-2.  **Synthesizer Execution**: The `egm-synthesizer` subagent launches the
-    parallel Goldfish reviewers across the specialized lenses (`egm-design`,
-    `egm-codebase-details`, `egm-zoom-out`, `egm-comprehension`,
-    `egm-implementation-readiness`, `egm-structural`,
-    `egm-inventive-catalyst`) with `Mode: BRAINSTORM`.
-3.  **Deduplication**: Collect the raw findings from the Goldfish reviewers,
-    deduplicate overlapping points, and format them into a cohesive analysis.
-4.  **Write/Update Artifact**: Format and write the synthesized brief to
-    `concepts_brief.md` in the working directory (or your harness's artifact
-    directory, if it has one) using your file-writing tool.
+1. **Delegate:** Allocate a fresh round beneath `brainstorm/`. Preserve the
+   seven original lenses: `egm-design`, `egm-codebase-details`, `egm-zoom-out`,
+   `egm-comprehension`, `egm-implementation-readiness`, `egm-structural`,
+   `egm-inventive-catalyst`. Pass the anchored hypothesis, `Mode: BRAINSTORM`,
+   and explicit output assignments. Use the existing Synthesizer in nested or
+   flat mode as defined in Artifact Handover. Each reviewer writes its named
+   artifact. The Synthesizer writes `egm-synthesizer.md` in the round; preserve
+   the original findings and missing reviewer status.
+2. **Write/Update Brief:** Read the consolidated artifact once. The Elephant
+   owns the evolving `brainstorm/concepts-brief.md` in this session. Format it
+   using the original structure below; distinguish proposals, agreed decisions,
+   and open questions. Do not re-investigate the Goldfish findings.
 
-The `concepts_brief.md` artifact follows this structure:
+The `concepts-brief.md` artifact follows this structure:
 
 ```markdown
 # [Feature Name]
 
-* **Author:** [Author Name or GitHub Handle]
+* **Author:** [Configured Git user, omit if unset]
 * **Date:** [YYYY-MM-DD]
 
 ## Overview
@@ -212,7 +207,7 @@ these into Alternatives Considered and has no other source for them.]
 ### Step 3: Interactive Iteration & Refinement Loop
 
 1.  **Notify & Highlight (No Chat Dumps)**: Notify the user in chat that
-    `concepts_brief.md` has been updated (give its path). Highlight 2-3 key
+    `concepts-brief.md` has been updated (give its path). Highlight 2-3 key
     objections or open risks raised by the Goldfish reviewers.
 2.  **Iterate**: Ask the user how they wish to address the Goldfish objections
     (e.g., pivoting the approach, narrowing scope, or adding constraints).
@@ -221,8 +216,10 @@ these into Alternatives Considered and has no other source for them.]
 
 ### Step 4: Finalize & Handoff
 
-1.  **Artifact Alignment**: Ask the user to review the final `concepts_brief.md`
-    artifact and confirm their alignment.
+1.  **Artifact Alignment**: Ask the user to review the final `concepts-brief.md`
+    artifact and confirm their alignment. Identify the existing specification
+    and intended requirement updates before requesting publication; one gate
+    may approve both the agreed requirements and their stated destination.
 2.  **Step 4 Handoff Gate Modal (Single-Select)**: Once approved, present the
     standardized handoff choices (using a structured question tool such as
     `ask_question` if your harness has one, or plain chat):
@@ -231,11 +228,11 @@ these into Alternatives Considered and has no other source for them.]
     {
       "questions": [
         {
-          "question": "Brainstorming complete. concepts_brief.md is finalized. Select next step:",
+          "question": "Brainstorming complete. concepts-brief.md is finalized. Select next step:",
           "options": [
-            "Publish concepts_brief.md as RFC for team feedback",
+            "Publish approved requirements into the living specification",
             "Proceed to egm-draft (Initialize formal design document)",
-            "Continue refining concepts_brief.md in ideation mode",
+            "Continue refining concepts-brief.md in ideation mode",
             "Conclude brainstorming and keep brief for later"
           ],
           "is_multi_select": false
@@ -244,29 +241,22 @@ these into Alternatives Considered and has no other source for them.]
     }
     ```
 
-    *   **Option 0: `Publish concepts_brief.md as RFC for team feedback`**:
-        *   Write `concepts_brief.md` to `docs/designs/<feature_name>.md` using
-            your file-writing tool.
-        *   Register the RFC in the design index: `docs/designs/SITEMAP.md`
-            if it exists, otherwise `docs/designs/README.md` if it exists.
-        *   Notify the user in chat that the RFC has been published and can be
-            shared with the team for feedback before formal drafting. Remind the
-            user that once feedback is gathered, a detailed design can be
-            initiated by starting the `egm-draft` skill on
-            `docs/designs/<feature_name>.md` with the host's command form (for
-            example `/egm:egm-draft docs/designs/<feature_name>.md` in Claude
-            Code and agy CLI, or the skill picker in Codex).
-    *   **Option 1: `Proceed to egm-draft (Initialize formal design
-        document)`**:
-        *   Confirm that `concepts_brief.md` is saved in the working directory
-            or artifact directory.
-        *   Instruct the user to start the `egm-draft` skill with the host's
-            command form (for example `/egm:egm-draft` in Claude Code and agy
-            CLI, or the skill picker in Codex), noting that it automatically
-            ingests `concepts_brief.md` as its Priority 1 intake source.
-    *   **Option 2: `Continue refining concepts_brief.md in ideation mode`**:
+    *   **Option 0: `Publish approved requirements into the living specification`**:
+        Follow [project documentation](../../resources/project_documents.md).
+        Present the intended specification destination and approved requirement
+        changes at this gate. After explicit publication approval, merge the
+        agreed requirements into the existing specification (or create one if
+        approved). Preserve stable IDs and existing contracts. Report its path
+        and the internal brief path; stop. Do not publish speculative ideas.
+    *   **Option 1: `Proceed to egm-draft (Initialize formal design document)`**:
+        Publish approved requirements using Option 0's rules and approval.
+        Then tell the user to start `egm-draft` with the exact specification
+        and `brainstorm/concepts-brief.md` paths and bound session UUID. Do not
+        execute Draft without its trigger. The brief remains internal.
+
+    *   **Option 2: `Continue refining concepts-brief.md in ideation mode`**:
         *   Return to Step 3 iteration loop to drill into further edge cases or
             update the brief based on user chat input.
     *   **Option 3: `Conclude brainstorming and keep brief for later`**:
         *   Conclude the session gracefully. Remind the user that
-            `concepts_brief.md` remains saved for future reference.
+            `concepts-brief.md` remains saved for future reference.

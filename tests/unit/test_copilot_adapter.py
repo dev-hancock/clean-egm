@@ -45,14 +45,11 @@ def test_copilot_profiles_use_canonical_read_only_reviewers(repo_root: Path) -> 
         assert "Do not retrieve parent history" in text
         assert "${" not in text  # No undocumented Markdown variable expansion.
     entry = profiles / "egm.agent.md"
-    assert frontmatter(entry)["tools"] == ["read", "search", "edit", "agent"]
+    assert {"read", "search", "edit", "execute", "agent", "ask_user"} <= set(frontmatter(entry)["tools"])
     assert "<EGM_ROOT>/docs/copilot.md" in entry.read_text(encoding="utf-8")
     assert "<EGM_ROOT>/skills/egm-brainstorm/SKILL.md" in entry.read_text(encoding="utf-8")
-    words = ("one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten")
-    assert (
-        f"Use the {words[len(REVIEWERS) - 1]} registered EGM reviewer profiles"
-        in entry.read_text(encoding="utf-8")
-    )
+    assert "fresh general-purpose subagent" in entry.read_text(encoding="utf-8")
+    assert "named reviewer profiles remain read-only" in entry.read_text(encoding="utf-8")
 
 
 @pytest.mark.parametrize("persona", [*REVIEWERS, None])

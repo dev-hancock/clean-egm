@@ -193,3 +193,11 @@ and important designs quickly.
 As your codebase grows and more design documents are archived, this context
 loader allows the Elephant to retrieve relevant architectural history, enabling
 more informed design discussions and precise feature implementations.
+
+
+## Clean EGM extension
+
+For the integrated version, follow [sessions and project documents](clean-egm.md).
+The upstream examples above describe the original artifact and design-directory
+conventions; the active skills use isolated session paths, living specifications
+and approved work items instead.

@@ -2,9 +2,52 @@
 
 # GitHub Copilot CLI integration
 
+**Route first:** For standalone comparative source review, read the opening
+Section 4D of the canonical Lite skill before general discovery. You are the
+Elephant coordinator, not the reviewer. Do not inspect source, standards,
+skills or personas. Allocate the session and assigned report path, delegate
+one write-capable general-purpose Goldfish directly, consume once, and halt.
+For other triggers use Workflow Selection below; preserve consequential human gates.
+Use the active workspace supplied by Copilot (including native worktrees).
+
 Experimental adapter for [issue #147](https://github.com/google/elephant-goldfish-model/issues/147).
 Workflow execution and reviewer isolation remain unverified. This guide does
 not establish support for Copilot in VS Code or the cloud agent.
+
+## Workflow Selection
+
+Select the route for each new user assignment, including follow-ups. An answer
+to an outstanding gate or an explicit continuation stays in its current phase.
+Explicit workflow/phase commands and user-imposed restrictions take precedence.
+Do not treat a question about a change as permission to implement it.
+
+| Intent | Route |
+| --- | --- |
+| Explain or investigate without changes | Answer directly; no compulsory EGM artifact or reviewer |
+| Bounded implementation, bug fix or refactor with settled intent | `egm-lite`, Continuous |
+| Implement an approved work item or authorized phases | `egm-lite`, Continuous |
+| Explore requirements or unresolved consequential design | `egm-brainstorm` then `egm-draft` and design review as appropriate; preserve human gates |
+| Draft a design from settled requirements | `egm-draft` |
+| Review a source file, diff, or pull request | `egm-lite`, existing standalone source/diff route |
+| Review a design or explicitly partition a source tree | `egm-review` |
+| Resolve a design review, repeat review, bootstrap, or check drift | Corresponding existing EGM skill |
+
+For a modifying request, inspect the minimum relevant context to establish scope.
+If material requirements or architecture are unresolved, ask the owner or route
+into design. File count alone does not warrant a full design cycle. A direct
+instruction to implement a bounded change authorizes its checklist, execution,
+verification, review and in-scope fixes; it does not authorize scope expansion.
+Use the native `ask_user` tool when available for consequential decisions;
+retain the canonical skill's question style. Do not ask for a workflow choice
+when intent is clear. Do not silently fall back to ordinary editing.
+
+For a natural-language modifying request to the EGM entry agent, select
+Continuous without asking for a mode. Explicit manual mode, explicit phase
+commands (`checklist`, `exec`, `review`, `goldfish`, `Proceed`), and a bare
+explicit Lite invocation without a modifying assignment retain their existing
+semantics. Read the canonical Lite file directly; model auto-invocation of the
+skill is not required. If the user explicitly requests implementation without
+review, honor that restriction and report the work as unreviewed, not accepted.
 
 ## Interface and installation
 
@@ -43,12 +86,12 @@ After explicit authorization for model usage, start Copilot from the target proj
 copilot --plugin-dir "$EGM_ROOT" --add-dir "$EGM_ROOT" --agent egm:egm
 ```
 
-In the first message, supply the absolute package root and requested skill:
+In the first message, supply the absolute package root if discovery cannot resolve it, and describe the assignment:
 
 ```text
 EGM package root: /absolute/path/to/elephant-goldfish-model
-Read that package's docs/copilot.md and run egm-brainstorm.
-EGM artifact directory: .dev/docs
+Explore a new irrigation scheduling feature.
+EGM artifact directory: .egm
 ```
 
 Use `egm-draft` or `egm-review` in later requests. Provide the target document
@@ -79,11 +122,15 @@ This adapter does not assume that Copilot expands variables inside Markdown bodi
 
 ## Native delegation
 
-Use Copilot's native custom-agent delegation tool. Inspect its exposed schema.
-Select the registered profile by its namespaced ID; do not invent tool arguments.
-Map each canonical persona name to `egm:<name>` for native delegation.
-The entry profile permits `agent` for delegation and `edit` for artifacts.
-Each reviewer permits only `read` and `search`. Reviewers cannot delegate or write reports.
+Use Copilot's native delegation tool and exposed schema. Do not invent tool
+arguments. The entry profile permits `agent`, `edit` and `execute` for the
+workflow. The following existing named profiles remain `read`/`search` only;
+use their namespaced IDs only for compatible non-artifact assignments.
+For session artifact reports, invoke a fresh general-purpose write-capable
+subagent, supplying the actual canonical persona path (or contextual Lite role),
+mode, scope, required standards and exclusive output path. Never look for
+`agents/egm-goldfish.md`. The write boundary is instruction-based, not enforced
+by a filesystem sandbox; stop on denied permissions.
 
 | Profile | Canonical persona |
 | --- | --- |
@@ -104,13 +151,15 @@ Do not retrieve parent history or memory.
 Read prior reviewer reports only when explicitly supplied in the reading list
 and required by the canonical workflow stage. Do not retrieve other prior findings.
 For example, Step 8 (Intermediate Zoom Out) requires the caller to include the
-absolute path to `zoom_out_report.md` in the reading list. Do not forward other
+absolute path to `Stage5Report` in the reading list. Do not forward other
 previous findings.
 
-Use direct dispatch for the shared skills' synthesizer steps. Read the canonical
-`agents/synthesizer.md` for reviewer selection and report format. The main session
-collects results and writes artifacts. Do not attempt nested delegation or register
-an unrestricted synthesizer. Bootstrap workers are outside this adapter's verified scope.
+Use flat dispatch for synthesis unless nested delegation is verified. After
+reviewers complete, invoke a fresh general-purpose subagent reading canonical
+`agents/synthesizer.md` in compile-only mode, with exact original report paths
+and an assigned `egm-synthesizer.md`. The main session consumes only that report.
+For a single reviewer, consume it directly. Bootstrap workers are outside this
+adapter's verified scope.
 
 Keep `include-custom-instructions: false` for reviewers. Current GitHub documentation
 describes this setting for delegated children, not agents selected as the main session.
@@ -124,14 +173,18 @@ a child or treat missing findings as a passing result.
 
 ## Human gates and artifacts
 
-Follow the canonical skill's approval steps and stage order. Use one plain-text
+Follow the canonical skill's consequential approval steps and stage order. Lite's Continuous route connects authorized routine transitions only. Use one plain-text
 question and wait when a structured question tool is unavailable. A missing tool
 does not grant approval. Do not enable autopilot to bypass these gates.
 
-Write artifacts to the working directory unless the user supplies
-`EGM artifact directory: <path>`. Resolve relative artifact paths against that
-working directory. Preserve the skill's filenames and report their final paths.
-Keep artifact writes in the main session; reviewers return findings only.
+Use the shared Session Artifacts rules: `<artifact-root>/sessions/<uuid>/`.
+Set `EGM artifact directory: .egm` in project instructions and ignore `.egm/`
+in Git, or configure a persistent external root for strict read-only tasks or
+worktree cleanup. No manual directory names per invocation. Explicitly continue
+with the prior session path and exact predecessor. The project owns approved
+specifications and work items; EGM owns all intermediate reports. Native host
+worktrees isolate source; session UUIDs isolate files, not concurrent edits to
+the same source checkout. No worktree management is implemented here.
 
 ## Validation and remaining limits
 
@@ -145,7 +198,7 @@ With CLI 1.0.82 installed, include its offline native discovery check:
 EGM_COPILOT_OFFLINE=1 pytest tests/unit
 ```
 
-On 2026-10-24, CLI 1.0.82 loaded all eight profiles and seven skills from the
+On 2026-10-24, CLI 1.0.82 loaded all the historical upstream profiles and skills from the
 mounted package. The test uses a disposable `COPILOT_HOME` and `COPILOT_OFFLINE=true`.
 It starts the installed CLI with `--headless --stdio`, then calls these native
 SDK protocol operations without sending a prompt:

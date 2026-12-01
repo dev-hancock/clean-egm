@@ -29,6 +29,7 @@ EXPECTED_SKILLS = {
     "egm-bootstrap", "egm-brainstorm", "egm-draft", "egm-drift-report",
     "egm-lite", "egm-resolve", "egm-review", "egm-review-loop",
 }
+EXPECTED_KNOWLEDGE_SKILLS = {"clean-code", "clean-design"}
 REVIEWERS = (
     "codebase_details", "comprehension", "design_critic",
     "implementation_readiness", "inventive_catalyst", "structural", "style",
@@ -120,7 +121,7 @@ def test_compatibility_metadata_matches_root(path: str) -> None:
     assert skills_root == ROOT / "skills"
     names = [frontmatter(s)["name"] for s in skills_root.glob("*/SKILL.md")]
     assert len(names) == len(set(names))
-    assert set(names) == EXPECTED_SKILLS
+    assert set(names) == EXPECTED_SKILLS | EXPECTED_KNOWLEDGE_SKILLS
 
 
 @pytest.mark.parametrize("path", MARKETPLACES)
@@ -260,7 +261,7 @@ def test_bundled_prompt_dependencies_and_harness_guides() -> None:
   assert (ROOT / "docs/codex.md").is_file()
   assert (ROOT / "docs/muse.md").is_file()
   assert (ROOT / "resources/execution_instructions.md").is_file()
-  skills = list((ROOT / "skills").glob("*/SKILL.md"))
+  skills = list((ROOT / "skills").glob("egm-*/SKILL.md"))
   for skill in skills:
     text = skill.read_text(encoding="utf-8")
     assert "${CLAUDE_PLUGIN_ROOT}/docs/claude.md" in text

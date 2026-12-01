@@ -21,6 +21,8 @@ The built-in draft and design-review workflow targets software specifications. F
 
 https://github.com/user-attachments/assets/93c799a2-10a3-4266-af02-eb79dd33a9a2
 
+**Clean EGM extension:** See [sessions and project documents](docs/clean-egm.md) for the active artifact, publication and engineering workflow conventions. Upstream examples below describe the original project; use the active skills for current paths.
+
 ## Install
 
 Choose your coding agent. Install the complete plugin so its skills can read the reviewer prompts and document standards.

@@ -11,6 +11,8 @@ description: >-
 
 # Design Drafting (Document Construction)
 
+**Session:** Apply the **Session Artifacts** section of [execution instructions](../../resources/execution_instructions.md) before creating or consuming internal files. Use the bound session and assigned round paths throughout; do not search other sessions. Apply **Artifact Handover (Goldfish Isolation)** for delegated reports.
+
 When running in Codex or ChatGPT Work, first read [Codex integration](../../docs/codex.md).
 In Claude Code or Cowork, read `${CLAUDE_PLUGIN_ROOT}/docs/claude.md` first.
 
@@ -23,9 +25,7 @@ the aligned problem and requirements from the brainstorm phase.
     execution instructions in `resources/execution_instructions.md`.
 2.  **Artifact-First Delivery (MANDATORY)**: You are **STRICTLY FORBIDDEN** from
     presenting large proposals, drafts, summaries, or plans directly in the chat
-    pane. You **MUST** write them directly to the working directory (or your
-    harness's artifact directory, if it has one) (`design_draft.md` or
-    `./design_draft.md`) using your file-writing tool and tell the user in chat
+    pane. You **MUST** write them directly to the assigned session path (`draft/design-draft.md`) using your file-writing tool and tell the user in chat
     the file path and ask for review. This applies to the Discussion Summary,
     Design Drafts, and all review reports.
 3.  **Plain-English Standard**: You **MUST** write all concepts briefs,
@@ -73,9 +73,9 @@ the aligned problem and requirements from the brainstorm phase.
 ## Inputs
 
 *   **`Context File`** (Optional): File path to a predecessor document (e.g.,
-    `docs/designs/<feature_name>.md`, `concepts_brief.md`, or
-    `discussion_summary.md`). If omitted, the skill defaults to consuming
-    predecessor context (e.g., `concepts_brief.md` or `discussion_summary.md`).
+    `docs/work-items/<feature-name>.md`, `concepts-brief.md`, or
+    `discussion-summary.md`). If omitted, the skill uses only explicitly bound
+    predecessor context (e.g., `concepts-brief.md` or `discussion-summary.md`).
 
 ## Execution Workflow
 
@@ -86,14 +86,14 @@ the document iteratively as the conversation progresses between sections.
 
 ### Section Approval Gate (Steps 2–5)
 
-After writing or updating each section in `design_draft.md` using your
+After writing or updating each section in `design-draft.md` using your
 file-writing tool, you must present the approval gate in the same turn following
 this strict generation order:
 
 1.  **Visible Chat Summary & Link (FIRST)**: You **MUST** output conversational
     markdown text before the question gate. State which section was drafted or
     updated, highlight 2–3 key decisions or additions, and provide a link or
-    path to `design_draft.md` (e.g., `[design draft](/absolute/project/design_draft.md)` in Codex).
+    path to `design-draft.md` (e.g., `[design draft](/absolute/project/design-draft.md)` in Codex).
 2.  **Approval Gate (SECOND)**: In the same turn, present the single-select
     approval choice (using a structured question tool such as `ask_question`
     with `len(questions) == 1` and `is_multi_select: false` if your harness has
@@ -107,7 +107,7 @@ this strict generation order:
 {
   "questions": [
     {
-      "question": "Drafted [Section Name] in design_draft.md. Please review. How would you like to proceed?",
+      "question": "Drafted [Section Name] in design-draft.md. Please review. How would you like to proceed?",
       "options": [
         "Approve [Section Name] and proceed to next section",
         "Request revisions to [Section Name] (via inline comments or write-in)"
@@ -119,22 +119,22 @@ this strict generation order:
 ```
 
 *   **Option 0 (`Approve [Section Name] and proceed to next section`)**:
-    *   If inline comments on `design_draft.md` are also present in the turn
-        context, apply those inline updates to `design_draft.md` first before
+    *   If inline comments on `design-draft.md` are also present in the turn
+        context, apply those inline updates to `design-draft.md` first before
         advancing to the next section.
     *   Otherwise, advance immediately to drafting the next section.
 *   **Option 1 (`Request revisions to [Section Name] (via inline comments or
     write-in)`) or Modal Skip with Inline Comments**:
     *   **With Inline Comments and/or Write-in Instructions**: Inspect both the
-        write-in response and any inline comments left on `design_draft.md`
+        write-in response and any inline comments left on `design-draft.md`
         (honoring positive callouts to retain highlighted sections and negative
         callouts to revise or remove content). Apply all revisions to
-        `design_draft.md` using your file-writing tool, notify the user, and
+        `design-draft.md` using your file-writing tool, notify the user, and
         re-present the approval gate.
     *   **Empty Write-in Guard (CRITICAL)**: If selected without write-in text
         **and** without any inline comments in the turn context, **DO NOT** loop
         or fail. Prompt in chat: `"Please specify the adjustments or additions
-        needed for [Section Name] (either via inline comments on design_draft.md
+        needed for [Section Name] (either via inline comments on design-draft.md
         or here in chat) so I can revise the draft."` and yield active execution
         to wait for user clarification in chat.
 
@@ -143,27 +143,20 @@ this strict generation order:
 1.  **Context File**: If `Context File` is specified, read and parse it directly.
 2.  **Polymorphic Intake**: If omitted, discover context by checking sources in
     strict priority order:
-    *   **Priority 1: Modern Ideation Brief (`concepts_brief.md`)**: Check for
-        `concepts_brief.md` in `./concepts_brief.md`, the conversation artifact
-        directory, or `scratch/concepts_brief.md`. If found, ingest and parse
-        the brief.
-    *   **Priority 2: Discussion Summary (`discussion_summary.md`)**: If
-        `concepts_brief.md` is not found, check for `discussion_summary.md` in
-        `./discussion_summary.md`, the conversation artifact directory, or
-        `scratch/discussion_summary.md`. If found, ingest and parse the summary.
-        **Do NOT** prompt the user to start `/egm-brainstorm` or warn of
-        deprecation.
-    *   **Priority 3: Interactive Chat Prompt**: If neither file exists, prompt
-        the user in chat for the feature's problem statement, goals, and
-        technical context, or suggest that the user start the `egm-brainstorm`
-        skill with the host's command form (for example `/egm:egm-brainstorm`
-        in Claude Code and agy CLI, or the skill picker in Codex).
+    *   **Priority 1: Modern Ideation Brief (`concepts-brief.md`)**: Use the
+        explicitly identified predecessor or bound session's `brainstorm/concepts-brief.md`.
+        Read its approved specification and requirement IDs when available.
+    *   **Priority 2: Discussion Summary (`discussion-summary.md`)**: Use an
+        explicitly supplied notes file. Never discover predecessors in other sessions.
+    *   **Priority 3: Interactive Chat Prompt**: If neither is available, ask
+        for the problem, goals and technical context or offer `egm-brainstorm`.
 3.  **Verify State**: Parse the document. Present a quick confirmation to the
     user to ensure we are starting with the correct context.
 4.  **Consensus**: Get explicit approval to start drafting the document.
-5.  **Resolve Author**: Use the `Author` from the ingested brief if it has one.
-    Otherwise use `git config user.name`, then `GIT_AUTHOR_NAME`. If neither is
-    set, prompt the user in chat. Record it in the document header.
+5.  **Resolve Author**: Preserve an existing draft author. For a new draft use
+    `git config --get user.name` from the active project if available; omit if
+    unset. Record the specification links and IDs; use the approved brief only
+    as internal context.
 
 ### Step 2: Draft Overview, Goals & Problem Statement
 
@@ -175,12 +168,11 @@ this strict generation order:
 3.  **Focus**: Emphasize the *why* (the user need and business value) rather
     than the *how* (technical implementation).
 4.  **Write Draft Artifact (MANDATORY)**: Save this initial draft to
-    `design_draft.md` in the working directory (or your harness's artifact
-    directory, if it has one) using your file-writing tool.
+    `draft/design-draft.md` in the bound session using your file-writing tool.
 5.  **Notify & Verify (No Chat Dumps)**: You are **STRICTLY FORBIDDEN** from
     printing the draft in the chat. Instead, notify the user in conversational
     chat text that Overview & Problem Statement has been drafted, provide a
-    clickable link or path to `design_draft.md`, and present the Section
+    clickable link or path to `design-draft.md`, and present the Section
     Approval Gate for `Overview & Goals`.
 
 ### Step 3: Draft Technical Plan
@@ -190,12 +182,12 @@ this strict generation order:
 2.  **Draft Plan**: Describe the proposed changes in clear prose. Identify new
     components, modified files, and API changes. Include text-based block
     diagrams (e.g., ASCII or Mermaid) to illustrate data flow.
-3.  **Update Draft Artifact (MANDATORY)**: Update `design_draft.md` to
+3.  **Update Draft Artifact (MANDATORY)**: Update `design-draft.md` to
     append/insert the "Technical Plan" section using your file-writing tool.
 4.  **Notify & Verify (No Chat Dumps)**: You are **STRICTLY FORBIDDEN** from
     printing the technical plan in the chat. Notify the user in conversational
     chat text that the Technical Plan has been added, provide a clickable link
-    or path to `design_draft.md`, and present the Section Approval Gate for
+    or path to `design-draft.md`, and present the Section Approval Gate for
     `Technical Plan`.
 
 ### Step 4: Draft Alternatives
@@ -211,13 +203,13 @@ this strict generation order:
     Document author decisions as `Rejected by author: [technical rationale]`.
     Do NOT state `Rejected by maintainer` unless quoting an upstream maintainer
     issue, discussion, or PR URL.
-4.  **Update Draft Artifact (MANDATORY)**: Update `design_draft.md` to
+4.  **Update Draft Artifact (MANDATORY)**: Update `design-draft.md` to
     append/insert the "Alternatives Considered" section using your file-writing
     tool.
 5.  **Notify & Verify (No Chat Dumps)**: You are **STRICTLY FORBIDDEN** from
     printing the alternatives in the chat. Notify the user in conversational
     chat text that the Alternatives section has been added, provide a clickable
-    link or path to `design_draft.md`, and present the Section Approval Gate for
+    link or path to `design-draft.md`, and present the Section Approval Gate for
     `Alternatives Considered`.
 
 ### Step 5: Draft Implementation
@@ -240,13 +232,13 @@ any impactful decisions. Follow these guidelines:
     intra-package and sibling documentation links.
 5.  **NO CODE**: Do not generate actual implementation code in this design
     draft. Pseudocode, APIs, or schemas are allowed.
-6.  **Update Draft Artifact (MANDATORY)**: Update `design_draft.md` to
+6.  **Update Draft Artifact (MANDATORY)**: Update `design-draft.md` to
     append/insert this "Detailed Implementation" section using your file-writing
     tool.
 7.  **Notify & Verify (No Chat Dumps)**: You are **STRICTLY FORBIDDEN** from
     printing the implementation plan in the chat. Notify the user in
     conversational chat text that the Detailed Implementation Plan has been
-    added, provide a clickable link or path to `design_draft.md`, and present
+    added, provide a clickable link or path to `design-draft.md`, and present
     the Section Approval Gate for `Detailed Implementation`.
 
 ### Step 6: Write Design Document Finalization
@@ -272,52 +264,35 @@ strictly:
     found no predecessor file, skip this step.
 
     If a contradiction is open, stop and wait for the user. Apply each
-    decision to `design_draft.md` before Step 6.2.
+    decision to `design-draft.md` before Step 6.2.
 
-2.  **Target Directory**: If the user specified a target directory or file, use
-    it. Otherwise, probe the workspace for existing design directories (from
-    `Context File` directory, `docs/designs/`, or `<project>/docs/designs/`),
-    bind `[DiscoveredPath]` (defaulting to `docs/designs/`), and present a
-    single-select gate (using a structured question tool such as `ask_question`
-    with `len(questions) == 1` and `is_multi_select: false` if your harness has
-    one, or plain chat):
+2.  **Review & Publication Gate**: If independent review and disposition of
+    material findings for the current draft are absent, keep
+    `draft/design-draft.md` internal; ask the user to review it through
+    `egm-review` on that exact path in the bound session, then halt. When
+    explicitly invoked again to publish, reconcile Step 6.1 and compare the
+    reviewed revision with the draft. Stale reviews cannot authorize
+    publication. If evidence is current, ask for
+    explicit approval of the final work-item path. Follow the
+    [project document rules](../../resources/project_documents.md).
+    Use existing work-item conventions under `docs/work-items/` (or the
+    project's existing equivalent); if ambiguous ask one destination question.
+    Bind the approved destination directory as `<DESIGN_DIR>` and filename as
+    `<FEATURE>.md`. Stop if another work item owns the destination.
 
-    ```json
-    {
-      "questions": [
-        {
-          "question": "Where should the design be saved?",
-          "options": [
-            "Save to detected directory: [DiscoveredPath]",
-            "Specify custom target directory"
-          ],
-          "is_multi_select": false
-        }
-      ]
-    }
-    ```
+3.  **Write doc**: Once explicitly approved, set Status to Approved and write the contents of the internal `design-draft.md` to
+    the designated destination file at `<DESIGN_DIR>/<FEATURE>.md` using your
+    file-writing tool. Follow the [template](references/design_doc.md) for final
+    structure if any adjustments are needed. Resolve project links relative to the final path; preserve requirements and provenance.
 
-    *   **Option 0**: Set `<DESIGN_DIR>` to `[DiscoveredPath]`.
-    *   **Option 1**: If custom path is provided in write-in text, set
-        `<DESIGN_DIR>` to supplied path. If empty write-in, prompt in chat:
-        `"Please specify the custom target directory path where you would like
-        to save the design document."` and yield active execution.
-
-3.  **Update Design Index**: If `<DESIGN_DIR>/SITEMAP.md` exists, register the
+4.  **Update Work-Item Index**: After successful publication, if `<DESIGN_DIR>/SITEMAP.md` exists, register the
     new design in it (Link, Date, Author, Components, Description).
     Otherwise, if `<DESIGN_DIR>/README.md` exists, register the new design
     there instead.
 
-4.  **Write doc**: Once finalized, write the contents of `design_draft.md` to
-    the designated destination file at `<DESIGN_DIR>/<FEATURE>.md` using your
-    file-writing tool. Follow the [template](references/design_doc.md) for final
-    structure if any adjustments are needed.
-
 5.  **Clean Formatting**: Ensure clean standard Markdown formatting, valid table
     syntax, and proper code block fences.
 
-6.  **Handoff**: Provide a clickable link to the finalized design and recommend
-    that the user review it by starting the `egm-review` skill on
-    `<DESIGN_PATH>` with the host's command form (for example
-    `/egm:egm-review <DESIGN_PATH>` in Claude Code and agy CLI, or the skill
-    picker in Codex).
+6.  **Handoff**: Link the published work item and the approved specification.
+    Recommend `egm-lite` with the exact work-item path and requested phase.
+    Halt. No implementation follows from publication alone.

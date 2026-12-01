@@ -198,3 +198,11 @@ Reviewed on 2026-10-24. The versioned sources define this adapter's interface:
 - [V1 permission evaluator](https://github.com/anomalyco/opencode/blob/v1.18.29/packages/opencode/src/permission/index.ts)
 - [V1 MCP resource permission paths](https://github.com/anomalyco/opencode/blob/v1.18.29/packages/opencode/src/session/tools.ts)
 - [Current official agent guide](https://opencode.ai/docs/agents/)
+
+
+> **Clean EGM extension:** Use the [session and project-document rules](clean-egm.md)
+> for the integrated workflow. They replace shared artifact filenames and
+> working-directory defaults, not host permission restrictions. If this adapter
+> cannot provide fresh write-capable workers or the required verification tools,
+> report that limitation; do not substitute parent-authored reviews. The integrated
+> extension targets Copilot; other host execution has not been calibrated.

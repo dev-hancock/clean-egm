@@ -26,6 +26,11 @@ def test_all_skills_have_co_located_test_scenarios(
 ) -> None:
   """Verifies every discovered skill package contains test_scenarios.yaml."""
   for skill_path in discovered_skills:
+    if skill_path.name in {"clean-code", "clean-design"}:
+      # Knowledge skills are referenced by workflows, not independent workflows.
+      assert (skill_path / "SKILL.md").is_file()
+      assert (skill_path / "references").is_dir()
+      continue
     scenarios_file = skill_path / "test_scenarios.yaml"
     assert scenarios_file.exists(), (
         f"Missing required co-located test_scenarios.yaml in {skill_path}"

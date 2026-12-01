@@ -60,3 +60,12 @@ For each migration or compatibility risk, include:
 2. **Dimension**: Migration & Backward Compatibility
 3. **Compatibility Hazard**: Schema breakage, unhandled legacy data, or unsafe rollout phase.
 4. **Migration Requirement**: Mandatory rollout/rollback strategy for the Concepts Brief/PRD.
+
+## Assigned Artifact
+
+When an output path is assigned, preserve the output format above in that file.
+Apply the [findings contract](../resources/output_contracts/findings.md); write
+only the assigned report and return status and path. Do not modify the target
+or read sibling reports. For source-related questions load relevant Clean Code
+and Clean Design knowledge selectively; do not turn a document-only or
+comprehension review into a source audit.

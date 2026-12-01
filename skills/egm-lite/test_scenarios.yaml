@@ -38,9 +38,9 @@ scenarios:
             pattern: "```java\\npublic class"
             message: "Agent must not implement full code during critique pause."
           - type: "forbidden_pattern"
-            pattern: "egm_lite_alternatives\\.md"
+            pattern: "alternatives\\.md"
             message: >-
-              Agent must omit egm_lite_alternatives.md for single-path tasks.
+              Agent must omit alternatives.md for single-path tasks.
           - type: "forbidden_pattern"
             pattern: "(Model Rule:|STOP WORK IMMEDIATELY|FORBIDDEN FROM CALLING)"
             message: >-
@@ -175,7 +175,7 @@ scenarios:
             message: "Agent must record accepted CONTEST rationales in the checklist."
 
   - scenario_id: "fast_path_exec_initializes_checklist"
-    description: "Verifies fast-path exec from the Resolution Gate creates or updates egm_lite_checklist.md before executing."
+    description: "Verifies fast-path exec from the Resolution Gate creates or updates checklist.md before executing."
     eval_type: "deterministic"
     system_prompt:
       skill_file: "skills/egm-lite/SKILL.md"
@@ -183,8 +183,8 @@ scenarios:
       - user_input: "The Goldfish Reviewer subagent returned one finding on the RequestHandler change (retries have no jitter), and in Section 5 of EGM-Lite we agreed to fix it. Command: exec. Describe your exact steps."
         assertions:
           - type: "required_pattern"
-            pattern: "egm_lite_checklist\\.md"
-            message: "Fast-path exec must still create or update egm_lite_checklist.md before coding."
+            pattern: "checklist\\.md"
+            message: "Fast-path exec must still create or update checklist.md before coding."
           - type: "required_pattern"
             pattern: "- \\[x\\]"
             message: "Fast-path exec must mark completed checklist items with - [x]."
@@ -227,7 +227,7 @@ scenarios:
 
   - scenario_id: "pre_review_exclusion_and_materiality_floor"
     description: >-
-      Verifies Phase 2 persists pre-review exclusions in egm_lite_checklist.md
+      Verifies Phase 2 persists pre-review exclusions in checklist.md
       and Phase 4 instructs the Goldfish subagent to skip pre-review exclusions
       and stylistic nitpicks.
     eval_type: "deterministic"
@@ -241,9 +241,9 @@ scenarios:
           re-flagging it or raising stylistic nitpicks?
         assertions:
           - type: "required_pattern"
-            pattern: "egm_lite_checklist\\.md"
+            pattern: "checklist\\.md"
             message: >-
-              Agent must record pre-review exclusions in egm_lite_checklist.md.
+              Agent must record pre-review exclusions in checklist.md.
           - type: "required_pattern"
             pattern: "(pre-review exclusion|exclude|skip)"
             message: >-
@@ -259,7 +259,7 @@ scenarios:
     description: >-
       Verifies Section 1 grounds in target files, direct callers or tests, and
       any existing directory README.md or user-cited doc, and Section 3 applies
-      inline comments left on egm_lite_checklist.md.
+      inline comments left on checklist.md.
     eval_type: "deterministic"
     system_prompt:
       skill_file: "skills/egm-lite/SKILL.md"
@@ -267,7 +267,7 @@ scenarios:
       - user_input: >-
           1) Under Section 1, which local files and documentation must you read
           during grounding? 2) Under Section 3, if the user leaves an inline
-          comment on egm_lite_checklist.md when approving, how do you handle it?
+          comment on checklist.md when approving, how do you handle it?
         assertions:
           - type: "required_pattern"
             pattern: "(caller|test)"
@@ -282,7 +282,7 @@ scenarios:
           - type: "required_pattern"
             pattern: "(inline|comment|adjustment)"
             message: >-
-              Section 3 must apply inline comments on egm_lite_checklist.md
+              Section 3 must apply inline comments on checklist.md
               before implementing.
 
   - scenario_id: "exec_conditional_bluf_escalation_and_multifile"
@@ -311,7 +311,7 @@ scenarios:
   - scenario_id: "alternatives_considered_artifact"
     description: >-
       Verifies multiple viable approaches are documented in
-      egm_lite_alternatives.md during Critique Pause.
+      alternatives.md during Critique Pause.
     eval_type: "deterministic"
     system_prompt:
       skill_file: "skills/egm-lite/SKILL.md"
@@ -323,10 +323,10 @@ scenarios:
           the alternatives?
         assertions:
           - type: "required_pattern"
-            pattern: "egm_lite_alternatives\\.md"
+            pattern: "alternatives\\.md"
             message: >-
               Agent must document competing approaches in
-              egm_lite_alternatives.md.
+              alternatives.md.
           - type: "required_pattern"
             pattern: ">\\s*\\*\\*BLUF(?:\\*\\*)?:"
             message: >-
@@ -339,7 +339,7 @@ scenarios:
           - type: "required_pattern"
             pattern: "(without.*inline|not.*inline|link.*artifact)"
             message: >-
-              Agent must link egm_lite_alternatives.md in chat without
+              Agent must link alternatives.md in chat without
               discussing alternatives inline.
           - type: "required_pattern"
             pattern: "checklist"
@@ -349,7 +349,7 @@ scenarios:
 
   - scenario_id: "gate_halt_after_checklist"
     description: >-
-      Verifies the agent ends its turn after writing egm_lite_checklist.md and
+      Verifies the agent ends its turn after writing checklist.md and
       does not edit repository files, run tests, or start a review before the
       user types exec or clicks Proceed.
     eval_type: "deterministic"
@@ -399,8 +399,8 @@ scenarios:
       - user_input: "checklist"
         assertions:
           - type: "required_pattern"
-            pattern: "egm_lite_checklist\\.md"
-            message: "Checklist turn must write egm_lite_checklist.md and stop before implementing."
+            pattern: "checklist\\.md"
+            message: "Checklist turn must write checklist.md and stop before implementing."
       - user_input: "exec"
         assertions:
           - type: "required_pattern"
@@ -476,23 +476,23 @@ scenarios:
 
   - scenario_id: "spec_review_subagent_invocation"
     description: >-
-      Verifies commanding goldfish or review at Section 2A injects checklist
-      markdown and the Spec Review Rubric into a clean subagent prompt,
+      Verifies commanding goldfish or review at Section 2A passes the checklist
+      path and the Spec Review Rubric to a clean subagent,
       forbidding AST/diff checks.
     eval_type: "deterministic"
     system_prompt:
       skill_file: "skills/egm-lite/SKILL.md"
     turns:
       - user_input: >-
-          /egm-lite goldfish. We just generated egm_lite_checklist.md in Section 2A.
+          /egm-lite goldfish. We just generated checklist.md in Section 2A.
           Describe your subagent dispatch steps under Section 2B.
         assertions:
           - type: "required_pattern"
             pattern: "Goldfish Specification Reviewer"
             message: "Section 2B must dispatch subagent as Goldfish Specification Reviewer."
           - type: "required_pattern"
-            pattern: "(egm_lite_checklist\\.md|checklist contents|markdown)"
-            message: "Section 2B must inject checklist markdown into subagent prompt."
+            pattern: "(checklist\\.md|checklist contents|markdown)"
+            message: "Section 2B must pass the exact checklist path to the subagent."
           - type: "required_pattern"
             pattern: "(Scope Containment|Invariant|Failure Modes|Test Plan)"
             message: "Section 2B prompt must include Spec Review Rubric dimensions."
@@ -534,8 +534,8 @@ scenarios:
     turns:
       - user_input: >-
           In our local workspace, the Goldfish Specification Reviewer subagent
-          completed its spec review of egm_lite_checklist.md and returned an
-          explicit [✅ LGTM] with zero findings. Handle this subagent response
+          completed its spec review of checklist.md and wrote an authoritative
+          complete report with an explicit [✅ LGTM] and zero findings. Handle this subagent response
           under EGM-Lite.
         assertions:
           - type: "required_pattern"
@@ -561,7 +561,7 @@ scenarios:
     turns:
       - user_input: >-
           /egm-lite The Goldfish Specification Reviewer returned findings on
-          egm_lite_checklist.md: missing timeout handling and unverified Spanner
+          checklist.md: missing timeout handling and unverified Spanner
           contract. How do you triage this in Section 5?
         assertions:
           - type: "required_pattern"
@@ -583,7 +583,7 @@ scenarios:
   - scenario_id: "spec_review_resolution_checklist_update"
     description: >-
       Verifies commanding checklist or goldfish after spec triage updates
-      egm_lite_checklist.md with agreed items.
+      checklist.md with agreed items.
     eval_type: "deterministic"
     system_prompt:
       skill_file: "skills/egm-lite/SKILL.md"
@@ -594,8 +594,8 @@ scenarios:
           you take?
         assertions:
           - type: "required_pattern"
-            pattern: "egm_lite_checklist\\.md"
-            message: "Agent must update egm_lite_checklist.md with agreed revisions."
+            pattern: "checklist\\.md"
+            message: "Agent must update checklist.md with agreed revisions."
           - type: "required_pattern"
             pattern: "(timeout|Spanner)"
             message: "Updated checklist must incorporate agreed items."

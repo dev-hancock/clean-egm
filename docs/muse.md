@@ -115,3 +115,11 @@ interactive approval gates, and chat link rendering are untested; see the
 record](https://github.com/google/elephant-goldfish-model/blob/main/TESTING.md#harness-test-record).
 Installing or discovering the plugin alone does not establish end-to-end
 workflow support.
+
+
+> **Clean EGM extension:** Use the [session and project-document rules](clean-egm.md)
+> for the integrated workflow. They replace shared artifact filenames and
+> working-directory defaults, not host permission restrictions. If this adapter
+> cannot provide fresh write-capable workers or the required verification tools,
+> report that limitation; do not substitute parent-authored reviews. The integrated
+> extension targets Copilot; other host execution has not been calibrated.

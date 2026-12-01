@@ -61,3 +61,12 @@ For each architecture or infrastructure risk, include:
 2. **Dimension**: Cost, Quota & Token Economics
 3. **Risk Description**: Peak QPS, resource bottleneck, or token budget ceiling.
 4. **Mitigation Requirement**: Mandatory architectural safeguard for the Concepts Brief/PRD.
+
+## Assigned Artifact
+
+When an output path is assigned, preserve the output format above in that file.
+Apply the [findings contract](../resources/output_contracts/findings.md); write
+only the assigned report and return status and path. Do not modify the target
+or read sibling reports. For source-related questions load relevant Clean Code
+and Clean Design knowledge selectively; do not turn a document-only or
+comprehension review into a source audit.

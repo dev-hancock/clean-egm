@@ -11,6 +11,8 @@ description: >-
 
 # Detect Drift In Designs and Code
 
+**Session:** Apply the **Session Artifacts** section of [execution instructions](../../resources/execution_instructions.md) before creating or consuming internal files. Use the bound session and assigned round paths throughout; do not search other sessions. Apply **Artifact Handover (Goldfish Isolation)** for delegated reports.
+
 When running in Codex or ChatGPT Work, first read [Codex integration](../../docs/codex.md).
 In Claude Code or Cowork, read `${CLAUDE_PLUGIN_ROOT}/docs/claude.md` first.
 
@@ -19,8 +21,8 @@ goal is to identify all instances where the codebase has diverged or failed to
 implement the specifications described by those designs or READMEs.
 
 1.  **Check Input**: Verify a directory containing design documents or READMEs
-    is provided. If not provided, ask the user to specify the target directory.
-2.  **List Documents**: List all files in the design directory.
+    is provided. If not provided, use the existing `docs/specifications/` for specification drift when unambiguous; otherwise ask for the target directory.
+2.  **List Documents**: List only the requested project documents. Exclude internal `.egm` artifacts and unapproved work items. Treat approved but unimplemented work items as outstanding work, not drift; compare accepted behaviour and completed phases against source.
 3.  **Analyze**: For EACH design document:
 
     *   **Contextualize**: Read the design document. Identify the intent,
@@ -44,7 +46,7 @@ implement the specifications described by those designs or READMEs.
 
 4.  **Report**: Produce a single report listing all discrepancies found.
 
-    *   Append the analysis for each file to `{YYYY-MM-DD}_DRIFT_REPORT.md`
+    *   Append the analysis for each file to `drift/<round>/drift-report.md` in the bound session (allocate a fresh round)
         using your file-writing tool.
     *   Strict Format:
 

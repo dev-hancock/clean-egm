@@ -131,3 +131,11 @@ Use the fresh-context instructions above when those tools are available. If
 they are absent, stop and report that isolation is unavailable; never simulate
 reviewers in the parent context. Availability in one Work session does not
 establish support across every ChatGPT mode or account.
+
+
+> **Clean EGM extension:** Use the [session and project-document rules](clean-egm.md)
+> for the integrated workflow. They replace shared artifact filenames and
+> working-directory defaults, not host permission restrictions. If this adapter
+> cannot provide fresh write-capable workers or the required verification tools,
+> report that limitation; do not substitute parent-authored reviews. The integrated
+> extension targets Copilot; other host execution has not been calibrated.

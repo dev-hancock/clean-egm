@@ -13,6 +13,8 @@ description: >-
 
 # Goldfish Review: Loop (Orchestration Driver)
 
+**Session:** Apply the **Session Artifacts** section of [execution instructions](../../resources/execution_instructions.md) before creating or consuming internal files. Use the bound session and assigned round paths throughout; do not search other sessions. Apply **Artifact Handover (Goldfish Isolation)** for delegated reports.
+
 When running in Codex or ChatGPT Work, first read [Codex integration](../../docs/codex.md).
 In Claude Code or Cowork, read `${CLAUDE_PLUGIN_ROOT}/docs/claude.md` first.
 
@@ -57,8 +59,7 @@ The caller or user provides exactly these parameters:
     documentation URLs) fed to reviewers to establish their baseline. An empty
     list from the caller counts as provided; do not ask for it again. Some
     reviewers cannot open URLs, so before the first round save the raw page of
-    each URL as a new file in the working directory (or your harness's artifact
-    directory) and pass its absolute path instead. If a page cannot be saved,
+    each URL as a new file in the assigned review context directory and pass its absolute path instead. If a page cannot be saved,
     ask the user for a local copy and end your turn; if no one can answer,
     as in a headless run, leave it out, tell the user, and keep going.
 
@@ -114,42 +115,28 @@ file` mode is specified, confirm full-file line bounds).
 
 #### 2.2 Review Swarm Execution
 
-1.  **Launch Subagent Swarm**:
-    Spawn subagents to execute the review:
-    *   **Hierarchical Dispatch (Synthesizer)**: Spawn the intermediate
-        synthesizer subagent (`agents/synthesizer.md` / `egm-synthesizer`).
-        The synthesizer spawns the Goldfish review swarm in
-        parallel, deduplicates findings, writes the report artifact, and
-        returns a single summary message to avoid context pollution in the root
-        conversation. Pass it the Failed Reviewers rule below and
-        `GoldfishContext`, and tell it to give those files to each reviewer.
-        Its summary must give a status, `completed` or `not run`, for each
-        requested reviewer.
-    *   **Direct Dispatch (Flat Swarm)**: Alternatively, spawn each requested
-        reviewer subagent in `Reviewers` directly.
-        Instruct each subagent to first read its persona definition in
-        `agents/{name}.md`, then audit `TargetFile` at the resolved line range
-        against its designated standard in `resources/document_standards/`,
-        supplying `GoldfishContext`.
-    *   Each reviewer produces findings with severity (🔴 Blocker, 🟡 Major, 🟢
-        Nit), line numbers, discrepancy descriptions, and rationales.
-2.  **Consolidate Findings**: Collect all findings across reviewers into a single
-    flat `FindingsList`. Give each finding a stable id
-    (`<reviewer>-<round>-<n>`) and record its reviewer, severity, and affected
-    scope.
-3.  **Failed Reviewers**: A reviewer that times out, fails, or returns no report
-    did not review. Retry it once. If it fails again, record it as **not run**
-    in the report. Never count it as a reviewer with zero findings. If the
-    synthesizer summary has no status for a requested reviewer, record that
-    reviewer as not run.
+1. **Launch Subagent Swarm:** Allocate a new numbered round beneath the
+   assigned stage or standalone review directory. Resolve each persona's
+   canonical name and standard. Assign distinct report paths before dispatch.
+   Preserve the requested reviewers, line range and `GoldfishContext`. Use
+   the existing Synthesizer (nested) or flat fresh Goldfish followed by a
+   compile-only Synthesizer as specified by Artifact Handover. Each reviewer
+   writes its own artifact. If only one reviewer is requested, consume it
+   directly and bind that file as the round report.
+2. **Consolidate Findings:** Bind the exact `egm-synthesizer.md` or single
+   report path as `RoundReport`. Read it once. Preserve stable original IDs,
+   reviewer, severity, evidence, uncertainty and affected scope.
+3. **Failed Reviewers:** Retry missing/incomplete work once at a fresh path
+   only for the missing material. If unavailable, record `not run` or
+   `incomplete`; neither counts as a clean review.
 
 #### 2.3 Aggregated Resolution Hand-off
 
-1.  Pass `TargetFile`, the active line range, and the aggregated `FindingsList`
+1.  Pass `TargetFile`, the active line range, and the exact `RoundReport` path as `FindingsList`
     to the **`egm-resolve`** workflow.
 2.  Execute the resolution workflow in the primary Elephant context:
     *   Categorize findings into `CONTEST` vs. `PROPOSE FIX`.
-    *   Save `goldfish_review_report.md` with your file-writing tool.
+    *   Save `resolution.md` in the same round with your file-writing tool.
     *   Present the interactive decision gate (Auto accept, Continue, Interactive
         breakdown).
     *   Apply approved text repairs to `TargetFile` using your file-editing tool.
@@ -192,7 +179,7 @@ Upon completion (converged, cap or churn accepted by the user, or manual
 halt):
 
 *   **Programmatic Callers**: If running as a subflow of `egm-review`, exit
-    cleanly to hand execution back to the parent workflow.
+    cleanly with the exact final `RoundReport` and resolution path to the parent workflow.
 *   **Manual Invocations**: Output a summary of completion in chat: *"The review
     loop has completed after [N] rounds ([converged | accepted at cap | halted]).
 Open findings are in the report. Would you like to proceed to

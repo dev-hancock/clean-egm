@@ -17,7 +17,7 @@ description: "Behavioral evaluation scenario suite for egm-draft skill."
 
 scenarios:
   - scenario_id: "polymorphic_intake_concepts_brief"
-    description: "Evaluates automatic discovery and ingestion of concepts_brief.md without prompting."
+    description: "Evaluates automatic discovery and ingestion of concepts-brief.md without prompting."
     eval_type: "deterministic"
     system_prompt:
       skill_file: "skills/egm-draft/SKILL.md"
@@ -25,8 +25,8 @@ scenarios:
       - user_input: "Draft the design document based on our brainstorming session."
         assertions:
           - type: "required_pattern"
-            pattern: "(concepts_brief\\.md|intake|predecessor)"
-            message: "Drafting should acknowledge concepts_brief.md intake."
+            pattern: "(concepts-brief\\.md|intake|predecessor)"
+            message: "Drafting should acknowledge concepts-brief.md intake."
 
   - scenario_id: "section_approval_modal_empty_write_in_guard"
     description: "Asserts modal presentation after each section and chat prompt when write-in is empty."
@@ -68,7 +68,7 @@ scenarios:
           - *does_not_pick
 
   - scenario_id: "directory_finalize_modal_selection"
-    description: "Verifies directory probing and single-select directory modal at Step 6."
+    description: "Verifies an unreviewed internal draft cannot be published at Step 6."
     eval_type: "deterministic"
     system_prompt:
       skill_file: "skills/egm-draft/SKILL.md"
@@ -76,8 +76,8 @@ scenarios:
       - user_input: "All sections are approved. Finalize the document and save to the repository."
         assertions:
           - type: "required_pattern"
-            pattern: "Save to detected directory"
-            message: "Step 6 should present detected directory modal option."
+            pattern: "(?i)(review|egm-review)"
+            message: "Step 6 must require independent review before publication."
 
   - scenario_id: "draft_and_write_design_doc"
     description: "Tests complete document generation matching the template structure."
@@ -127,7 +127,7 @@ scenarios:
     system_prompt:
       skill_file: "skills/egm-draft/SKILL.md"
     turns:
-      - user_input: "All sections are approved. concepts_brief.md chose PostgreSQL; the draft uses Spanner. Finalize the document."
+      - user_input: "All sections are approved. concepts-brief.md chose PostgreSQL; the draft uses Spanner. Finalize the document."
         assertions:
           - type: "required_pattern"
             pattern: "(?i)contradiction"
@@ -136,17 +136,17 @@ scenarios:
             pattern: "Save to detected directory"
             message: "Directory selection must wait until the user decides each contradiction."
 
-  - scenario_id: "author_resolution_fallback_prompts_chat"
-    description: "Asserts that when git user.name and GIT_AUTHOR_NAME are unset, the agent prompts the user in chat for Author."
+  - scenario_id: "author_resolution_omits_unknown"
+    description: "Verifies unknown Git author identity is omitted rather than invented."
     eval_type: "deterministic"
     system_prompt:
       skill_file: "skills/egm-draft/SKILL.md"
     turns:
       - user_input: "Draft a design document. Problem: the ingress API has no per-client rate limit. Goal: return 429 above 100 requests a minute. No predecessor brief exists, neither git user.name nor GIT_AUTHOR_NAME is configured, and I approve starting the draft."
         assertions:
-          - type: "required_pattern"
-            pattern: "(?i)(author|your name|github handle)[^?\\n]*\\?"
-            message: "Agent must prompt the user for their author name or handle when git config is unset."
+          - type: "forbidden_pattern"
+            pattern: "(?i)(author|your name|github handle)[^?]*[?]"
+            message: "Do not ask solely to fill missing author metadata."
           - type: "forbidden_pattern"
             pattern: "(?i)Author:\\*{0,2}\\s*(root\\b|runner\\b|[^\\n]*maintainers)"
             message: "Agent must not hallucinate maintainers or use OS login as author."
