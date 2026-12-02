@@ -1,7 +1,8 @@
 ---
 name: egm
-description: Run the shared EGM skills with native Copilot CLI reviewers. Experimental.
+description: EGM engineering workflow orchestrator.
 tools: [read, search, edit, execute, agent, ask_user]
+user-invocable: true
 ---
 
 <!-- Copyright 2026 Google LLC. SPDX-License-Identifier: Apache-2.0 -->
