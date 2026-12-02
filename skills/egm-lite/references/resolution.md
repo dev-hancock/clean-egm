@@ -101,7 +101,7 @@ verification commands authorized by the task and original review disposition.
 Bind the reviewed source snapshot (including dirty files in task scope). Require
 that the acceptance evidence refers to that same snapshot; if source has changed,
 invalidate the affected evidence. In Continuous mode stop on unexpected changes;
-authorized corrections use its bounded re-review route. Manual mode returns to review. 
+authorized corrections use its bounded re-review route. Manual mode returns to review.
 If an acceptance result is incomplete, do not infer success.
 Do not forward Builder conclusions as evidence. This contextual role is not a
 new persona. It may execute authorized verification, not edit source or tests.
