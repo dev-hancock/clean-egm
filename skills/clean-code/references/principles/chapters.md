@@ -22,4 +22,3 @@
 | 17 | Diagnostic heuristics across code and tests | [All coded entries](index.md); [review gates](../review-gates.md) provide concise questions |
 
 Chapters 14-16 are case studies, not additional identifier families or permission to repeat their refactorings mechanically. The expanded concurrency discussion in Appendix A is supported by [concurrency guidance](../concurrency.md).
-

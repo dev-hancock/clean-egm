@@ -53,4 +53,3 @@ The full catalogue is now split into focused references. Use the [identifier ind
 ## Catalogue maintenance
 
 [Open catalogue maintenance](principles/index.md).
-
