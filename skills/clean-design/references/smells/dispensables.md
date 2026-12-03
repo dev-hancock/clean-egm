@@ -1,5 +1,7 @@
 # Dispensables
 
+Apply the normative CD rules and exceptions in [the skill](../../SKILL.md), and applicable clean-code rules. These techniques are not automatic transformations or exemptions from standards. A directly observed rule violation does not require a runtime defect.
+
 Use when the evidence matches this category. These are diagnostic signals, not mandatory transformations. Technique names refer to the [catalogue](https://refactoring.guru/refactoring/techniques) and the local technique links in the Resolve entries. Open only the guide containing the selected remedy if details are needed.
 
 ## Comments

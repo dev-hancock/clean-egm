@@ -1,5 +1,7 @@
 # Chapter references
 
+Apply the normative CC rules and exceptions in [the skill](../../SKILL.md), and applicable clean-design rules. Diagnostic evidence thresholds explain heuristic findings; they do not waive a directly observed standards violation. New/affected code must comply unless justified; historical debt is scoped separately.
+
 
 | Chapter | Review concern | Supporting guidance |
 | --- | --- | --- |

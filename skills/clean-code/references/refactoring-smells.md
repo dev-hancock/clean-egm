@@ -1,5 +1,7 @@
 # Diagnostic catalogue: implementation smells, evidence, and responses
 
+Apply the normative CC rules and exceptions in [the skill](../SKILL.md), and applicable clean-design rules. Diagnostic evidence thresholds explain heuristic findings; they do not waive a directly observed standards violation. New/affected code must comply unless justified; historical debt is scoped separately.
+
 Original Clean Code-informed diagnostic questions, not a reproduction of Chapter 17. For structural issues see [design diagnostics](../../clean-design/references/additional-diagnostics.md) and the [design skill](../../clean-design/SKILL.md). A signal is a hypothesis, not a defect.
 
 ## Names and understanding

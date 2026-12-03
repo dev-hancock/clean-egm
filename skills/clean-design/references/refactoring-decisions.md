@@ -1,5 +1,7 @@
 # Refactoring decisions and safety
 
+Apply the normative CD rules and exceptions in [the skill](../SKILL.md), and applicable clean-code rules. These techniques are not automatic transformations or exemptions from standards. A directly observed rule violation does not require a runtime defect.
+
 Sources: [Clean code](https://refactoring.guru/refactoring/what-is-refactoring), [Technical debt](https://refactoring.guru/refactoring/technical-debt), [When to refactor](https://refactoring.guru/refactoring/when), [How to refactor](https://refactoring.guru/refactoring/how-to).
 
 ## Decide whether to change
@@ -18,11 +20,11 @@ Assess debt by consequence: change frequency, failure risk, duplication of autho
 
 ## Apply controlled transformations
 
-1. Select a remedy based on the cause, not the smell's name. Prefer reversible IDE/compiler-assisted changes where available.
+1. Apply CD-09 before selecting a remedy: challenge whether the existing mechanism is necessary. Compare elimination, existing capabilities and the smallest required custom policy before extracting types or methods. Select a remedy based on the cause, not the smell's name. Prefer reversible IDE/compiler-assisted changes where available.
 2. Make one coherent structural transformation at a time. Preserve existing entry points or introduce a compatibility bridge where necessary; avoid temporary dead paths in the finished code.
 3. Compile and run targeted tests after meaningful steps; inspect callers and the resulting dependencies. Stop or correct regressions before continuing.
 4. Keep intentional behaviour changes distinguishable in the diff. Do not silently change validation, nullability, exception/result conventions, concurrency or performance-sensitive semantics as part of a refactor.
-5. Evaluate the resulting design against the original problem. If it is harder to understand or change, choose a simpler alternative. Do not discard unrelated user edits.
+5. Evaluate the complete resulting design against the original problem and simplest viable alternative. Check total concepts, state, coupling, duplication and navigation as well as CC/CD limits. Reject mechanical fragmentation or moving complexity into helper/state types. If a compliant alternative would be worse, establish a narrow justified exception rather than gaming a metric. Do not discard unrelated user edits.
 
 ## Compatibility and scope
 

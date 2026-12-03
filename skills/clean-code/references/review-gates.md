@@ -1,5 +1,7 @@
 # Clean Code review gates
 
+Apply the normative CC rules and exceptions in [the skill](../SKILL.md), and applicable clean-design rules. Diagnostic evidence thresholds explain heuristic findings; they do not waive a directly observed standards violation. New/affected code must comply unless justified; historical debt is scoped separately.
+
 These are concise, original review questions derived from *Clean Code* (2008), not a checklist formally defined by the book or a reproduction of its text.
 
 | Gate | Pass condition | Book basis |
@@ -33,9 +35,9 @@ Passing builds, tests or architectural checks alone does not establish implement
 
 - Inspect evidence in the requested scope. Use changed code and necessary context for a changeset; use the declared inventory for an explicit broad review. Check whether organisation reflects meaningful responsibilities or an accumulation of loosely related operations.
 - Actively investigate misplaced behaviour, mixed abstraction levels, artificial delegation, duplicated knowledge and unnecessary indirection. Do not wait for a runtime defect to justify examining structural quality.
-- Report a failed gate only with a location, evidence and concrete correctness, readability, ownership or change-cost impact, not merely a stylistic preference.
-- Use [abstraction decisions](../../clean-design/references/abstraction-decisions.md) to assess capability use and boundary value. Do not enforce numeric limits for function length, arguments, classes or assertions.
-- Treat a smell as a question, not proof of a defect. Respect language semantics, accepted trade-offs, documented exceptions and deliberate repository choices.
+- Report a failed gate with location, observed evidence and applicable rule. A directly observed normative violation without justification is noncompliance; explain its impact without requiring a runtime defect.
+- Use [abstraction decisions](../../clean-design/references/abstraction-decisions.md) to assess capability use and boundary value. Enforce CC-10 function and CD-10 class/module limits unless a specific justified exception applies. Do not invent additional limits, including assertion counts.
+- Treat a smell label alone as a question; establish the underlying rule and source evidence. Do not demand runtime harm for a confirmed structural violation. Respect language semantics, accepted trade-offs, documented exceptions and deliberate repository choices.
 - Do not prescribe or prohibit language constructs, implementation techniques or design patterns; evaluate their suitability within the actual design.
 - Use the [review principles catalogue](principles/index.md) for heuristic meanings, applicability, exclusions and evidence thresholds. Open the known family directly; use the index only for lookup.
 - In a finding's **Principles** field, cite only the applicable code/concept or exact repository rule. Do not invent codes or attribute modern platform rules to the book.
@@ -85,7 +87,7 @@ Determine whether successive fixes have accumulated branches, flags, locks, wrap
 
 Prefer a cohesive design that preserves required guarantees with the least necessary complexity.
 
-Do not treat additional abstractions, smaller files or reduced line counts as independent evidence of improvement.
+Apply CD-09 first: check whether the mechanism can be eliminated or replaced by an existing capability that preserves the required guarantees. Compare total concepts, state, dependencies, duplication and navigation. Do not treat additional abstractions, smaller files or reduced line counts as independent evidence of improvement. Do not require arbitrary decomposition where a specific justified exception yields a simpler complete design.
 
 Use [emergent design](../../clean-design/references/emergent-design.md).
 
@@ -105,9 +107,9 @@ Do not equate absence of a reported finding with a satisfied gate.
 
 Do not require a separate report for every gate or mechanically enumerate every principle during routine implementation.
 
-For general reviews, disclose meaningful assessment coverage and limitations.
+For general reviews, assess every applicable mandatory rule and limit across the requested target and necessary direct collaborators; do not stop at the first finding. Disclose meaningful assessment coverage and limitations; consolidate findings rather than emitting a compliance checklist.
 
-For implementation approval, material failures of applicable engineering gates may prevent acceptance independently of behavioural test results.
+For implementation-quality approval, confirmed in-scope normative violations in new/affected code require correction or a justified exception independently of behavioural test results.
 
 For focused source-only reviews, missing executable evidence limits runtime conclusions but does not invalidate structural findings.
 
@@ -125,12 +127,12 @@ No particular type shape or implementation technique is itself evidence of good 
 
 ## Coverage Risk Gate
 
-This is additional verification guidance, not a book-defined gate. Apply numeric pass/fail targets only when actual repository policy defines them; this skill sets none.
+This is additional verification guidance, not a book-defined gate. Apply CC-10 and CD-10 for implementation complexity; coverage/CRAP targets require actual repository policy. Do not confuse a risk metric with a mandatory skill limit.
 
 | Evidence / condition | Reviewer action |
 | --- | --- |
 | Changed code has complex, uncovered behaviour | Investigate concrete risk and request meaningful tests or justified simplification; a score alone is not a defect. |
-| Complexity increases without a concrete justification | Compare alternatives and explain actual comprehension or change-cost impact before retaining a finding. |
+| Complexity exceeds CC-10/CD-10 without a valid exception | Report noncompliance; compare meaningful alternatives and explain impact. |
 | A repository defines numeric coverage or complexity targets | Cite that policy, its scope and measured evidence; account for approved exceptions. |
 | Required method complexity, coverage, baseline or test evidence is missing | Mark the affected decision unverified; do not invent a score or pass. No branch points means branch coverage is N/A. |
 | Untouched legacy hotspots exist | Record relevant debt separately; do not fail solely for historical scores outside the change. |

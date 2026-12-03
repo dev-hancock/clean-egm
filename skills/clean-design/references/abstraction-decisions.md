@@ -1,5 +1,7 @@
 # Responsibility separation and abstraction decisions
 
+Apply the normative CD rules and exceptions in [the skill](../SKILL.md), and applicable clean-code rules. These techniques are not automatic transformations or exemptions from standards. A directly observed rule violation does not require a runtime defect.
+
 ## Separate change drivers; justify indirection
 
 First ask: what does this class own? Which rule, state, external effect or lifetime would cause it to change? If unrelated concerns share an owner only because it was convenient, separate them. A concrete class or module can be enough.
@@ -15,9 +17,13 @@ Then ask a different question: does that owner need an interface, factory or ext
 
 ## Existing capabilities and design justification
 
-1. Check the language, framework and codebase for a capability that already meets the requirement. Verify its failure and lifetime semantics rather than assuming it is sufficient.
-2. Identify the concrete gap: missing required behaviour, ownership, safety or a credible failure. Do not build stronger guarantees just because they sound useful.
-3. Compare using the existing capability directly, wrapping it in a meaningful boundary and creating a new mechanism. State what each adds and costs. Do not recreate a library or remove a boundary that protects policy merely because the library can perform the underlying call.
+1. Establish required behaviour independently of the existing mechanism. Before choosing decomposition or custom code, check language, standard library, framework and existing dependencies for a sufficient capability. Verify actual version, failure, resource and lifetime semantics rather than assuming equivalence.
+2. Identify the concrete gap: missing required behaviour, ownership, safety, a concrete comprehension/invariant problem or a credible failure. Do not build stronger guarantees just because they sound useful.
+3. Prefer eliminating unnecessary work or using the existing capability directly. Add an adapter only for a concrete gap or meaningful boundary; create a custom mechanism only for an unmet requirement. Compare total code, concepts, mutable state, coupling, call-path depth and verification cost. Do not recreate a library or remove a boundary that protects policy merely because the library can perform the underlying call.
+
+## Worked mechanism comparison
+
+Avoid hand-writing property dispatch, token traversal and a collection of parser-state types for a fixed structured-data contract when the installed serializer can enforce the required schema and expose the needed values. Model the wire contract, delegate syntax and shape handling to the serializer, and implement only remaining protocol validation and selection. Check required/unknown/duplicate fields, null versus missing, ordering of errors, resource limits and compatibility; a streaming parser may still be justified for an unmet guarantee. Do not assume deserialization is equivalent without evidence. The same rule applies to scheduling, retries, persistence, caching, cryptography and other established capabilities: use sufficient existing mechanisms, not speculative replacements or needless wrappers.
 
 ## Local operations versus architectural boundaries
 
@@ -42,15 +48,15 @@ Different reasons to change; distinct state, security, failure or cancellation r
 
 - A class combines unrelated scheduling, parsing, persistence and I/O. A forwarding manager owns nothing. A factory just calls one constructor with no meaningful construction policy.
 - Interfaces exist for symmetry or mocking alone. A generic framework, reflection layer or hierarchy abstracts one case with no need. A mapper copies identical fields without a real boundary.
-- New types create circular ownership, hide dependencies or force consumers through extra files to understand simple behaviour. Arbitrary limits replace reasoning. Defensive machinery promises guarantees no consumer requires.
+- New types create circular ownership, hide dependencies or force consumers through extra files to understand simple behaviour. Gaming the CC-10/CD-10 limits replaces reasoning; apply the actual limits and justify deviations. Defensive machinery promises guarantees no consumer requires.
 
 ## Assess the resulting structure
 
-Read the solution from the consumer. Can the owner of each rule be found? Can unnecessary forwarding be removed without merging distinct responsibilities? What additional code and maintenance does the boundary require? Does the design meet the actual requirements, including failure and resource limits?
+Read the complete solution from the consumer. Compare the mechanism and overall complexity with the simplest viable alternative, not only individual type sizes. Each new helper or type must have a meaningful purpose. Reject parameter bags, state holders and forwarding chains created only to move complexity out of a measured scope. Can the owner of each rule be found? Can unnecessary forwarding be removed without merging distinct responsibilities? What additional code and maintenance does the boundary require? Does the design meet the actual requirements, including failure and resource limits?
 
 ## Quality check during implementation
 
-Fix material issues within the authorised change before handoff. Stop when the chosen form is clear, correct and proportionate; do not create a ritual refactoring phase.
+Apply CD-01–CD-10 before first implementation. Fix unjustified violations within the authorised change before handoff. Stop when the chosen form is clear, correct and proportionate; do not create a ritual refactoring phase.
 
 ## Anti-gaming
 

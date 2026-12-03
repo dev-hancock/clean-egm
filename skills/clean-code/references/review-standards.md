@@ -1,38 +1,38 @@
 # Review standards
 
-## Engineering findings
+Apply the normative CC rules in [Clean Code](../SKILL.md) and CD rules in the installed clean-design skill, alongside applicable architecture, language and repository standards. Behavioural correctness and implementation quality are independent. A directly observed violation of a controlling rule, including an exceeded mandatory complexity limit without a valid exception, establishes noncompliance; no runtime failure or historical incident is required.
 
-Behaviour, readability, design and architecture are distinct concerns. Passing tests do not establish maintainability. Source can establish a real structural defect without a runtime failure. A preference, pattern name, size limit or unfamiliar technique is not proof of a defect.
+## Evidence and scope
 
-## Evidence and materiality
+Cite exact source, applicable rule, observed evidence (including a count or defensible lower bound for a limit), consequence, proposed remedy, severity and confidence. For behavioural findings establish trigger and promised outcome. For structural findings describe the unnecessary cognitive burden, duplicated knowledge, invalid state or ownership problem. The rule and source evidence establish a violation; consequence determines impact. A smell name alone is not sufficient. Inspect relevant contracts and counter-evidence; compare realistic alternatives for material structural concerns, including illustrative code where useful. Preserve ordering, effects, failure and lifecycle guarantees. Never claim a proposed change is verified unless checked.
 
-For a finding, give the exact source location, concrete evidence, applicable rule or contract, actual consequence, smallest useful remedy, severity and confidence. Explain blocking impact when assessing acceptance. Inspect relevant callers and contracts; consider accepted trade-offs and counter-evidence. For behavioural findings identify the trigger and promised outcome. For structural findings explain what is hard to understand, where responsibility is wrong or what costs more to change. A meaningful improvement may be optional rather than a defect.
+For a general implementation-quality review, assess all applicable mandatory CC/CD and language rules and limits for the target; inspect directly associated types when needed to assess ownership or invariants. Do not stop at the first finding. Consolidate related violations and report material coverage limitations, not a verbose compliance checklist. Focused reviews remain scoped to the requested concerns.
 
-## Finding classification
+For material complexity, apply CD-09: compare eliminating or replacing unnecessary mechanisms before proposing decomposition. Check the complete candidate design for displaced complexity and newly introduced violations. A smaller method or file does not establish a better design. Distinguish verified alternatives from candidates with unresolved contract constraints.
 
-- **Confirmed defect:** Evidence establishes a real departure from required behaviour, controlling rules or justified structural quality.
-- **Uncertain risk:** A plausible concern needs a specific missing fact, test or measurement.
-- **Optional improvement:** A useful change that does not correct a material defect.
+Distinguish new/changed code, pre-existing debt and unknown provenance. An explicit source review assesses the target regardless of history. Scope controls correction authority, not the existence of a violation.
 
-Do not promote speculation or demote a real structural problem because the code currently works.
+## Classifications
+
+- **Confirmed defect / standards violation:** A concrete departure from required behaviour or an applicable engineering standard without a valid exception. Do not downgrade it to optional because it works.
+- **Uncertain risk:** A specific missing fact prevents determining whether a violation or behavioural defect exists.
+- **Justified exception:** The rule, constraint and concrete reason for deviation are established. Not a defect; state the exception if material.
+- **Optional improvement:** A reasonable alternative to already compliant code; not a remedy for an unresolved violation.
+- **Historical debt:** A confirmed violation outside the authorised correction scope; identify separately where relevant.
 
 ## Severity and confidence
 
-- **P1:** Material correctness/reliability problem or serious architecture, design or maintenance problem.
-- **P2:** Material readability, design, change-cost, architecture or robustness problem.
-- **P3:** Minor issue with a documented violation or concrete consequence; omit preference-only noise.
-- **High confidence:** Direct source evidence or reproduced result. **Medium:** Supported reasoning with an important assumption. **Low:** A plausible concern requiring further evidence.
+- **P1:** Serious correctness, reliability, architectural or maintenance problem.
+- **P2:** Material implementation/design noncompliance or material correctness, change-cost, comprehension or robustness concern.
+- **P3:** Minor confirmed noncompliance or low-impact defect; still a correction requirement for new/affected code unless justified.
+- **High confidence:** Direct source evidence or reproduced result. **Medium:** Supported reasoning with an important assumption. **Low:** A plausible concern needing evidence.
 
-Severity is impact; confidence is strength of evidence. Neither alone decides acceptance. These are engineering report classifications, not book-defined ratings.
+Severity expresses impact, not whether a rule is mandatory. Confidence expresses evidence strength. Group related violations rather than multiplying findings.
 
-## Acceptance and blocking findings
+## Acceptance
 
-Compare the result to agreed requirements, approved decisions, applicable standards, affected contracts and the stated quality objective. A structural defect can block a structural refactoring even when behaviour is preserved. Missing evidence for a required guarantee blocks unconditional approval but is not automatically a proven defect. Do not block on unrelated historical issues, subjective preferences or optional improvements. Do not invent requirements to eliminate a risk.
+For implementation-quality approval, unresolved confirmed in-scope violations in new or affected code require correction or an established exception, regardless of severity or green tests. Do not require a second proof of runtime harm. Unverified required guarantees prevent unconditional approval but are not proven defects. Do not block a narrow authorised repair solely for unrelated historical debt; disclose relevant retained violations and reasons. A behavioural-only acceptance assessment must not be represented as engineering-quality approval. Do not invent requirements or impose scope expansion.
 
-## Source-only reviews
+## Source-only review
 
-Source can establish static or structural facts. State checks not performed and runtime guarantees that remain unverified. Runtime execution is not required to complete an expressly source-only review. Never imply executed equivalence. No edits. Use the caller's report format.
-
-## Review guidance
-
-Use [review gates](review-gates.md) and the [principles index](principles/index.md) only for a concrete concern or lookup; do not audit every heuristic. The active workflow owns review order, permissions, correction and approval. Report evidence, not a catalogue of rules.
+Report static findings and state execution limitations. Do not edit source or run unauthorised checks. Use the caller's output format. Load [review gates](review-gates.md) for applicable assessment dimensions and the [principles index](principles/index.md) for specific heuristic explanations. The workflow owns scheduling and approval, not engineering standards.

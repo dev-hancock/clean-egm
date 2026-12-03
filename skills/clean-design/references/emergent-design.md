@@ -1,5 +1,7 @@
 # Emergent design, successive refinement and iterative refactoring
 
+Apply the normative CD rules and exceptions in [the skill](../SKILL.md), and applicable clean-code rules. These techniques are not automatic transformations or exemptions from standards. A directly observed rule violation does not require a runtime defect.
+
 ## Make the design earn its complexity
 
 A usable order of work is: **make behaviour visible → satisfy it → remove duplicated knowledge → clarify intent → minimize unnecessary structure**. These are reinforcing concerns, not an excuse to defer correctness or remove a useful architectural boundary.
@@ -9,7 +11,7 @@ A usable order of work is: **make behaviour visible → satisfy it → remove du
 - Keep the solution expressive: clear names, locally understandable control flow, explicit state ownership and failure semantics.
 - Reduce concepts and files **after** proving their value. Fewest classes is not the goal; fewest *unnecessary* concepts is.
 
-The linked refinement loop applies to behaviour-preserving changes to existing code and small improvements made **during initial coding**. It is not a prescribed follow-up refactor phase for newly completed work. First-pass implementation quality is established by relevant design decisions and actual implementation evidence.
+The linked refinement loop applies to behaviour-preserving changes to existing code and small improvements made **during initial coding**. It is not a prescribed follow-up refactor phase for newly completed work. First-pass implementation must comply with the normative CC/CD rules and limits. Check and correct unjustified deviations within the implementation task; no extra iterative workflow is required.
 
 ## Successive refinement
 

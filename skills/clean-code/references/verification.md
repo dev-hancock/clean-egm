@@ -1,5 +1,7 @@
 # Evidence-driven verification and repair
 
+Apply the normative CC rules and exceptions in [the skill](../SKILL.md), and applicable clean-design rules. Diagnostic evidence thresholds explain heuristic findings; they do not waive a directly observed standards violation. New/affected code must comply unless justified; historical debt is scoped separately.
+
 ## Source inspection
 
 Start with the supplied paths and the question you need to answer. Inspect the relevant entry points, callers, contracts, configuration and tests. Expand only when evidence shows a relevant missing fact or affected boundary. Reuse unchanged context within the same assignment; do not repeat a full read, overlapping ranges or a failed path guess. Inspect current source before changing it.

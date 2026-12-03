@@ -1,5 +1,7 @@
 # Dealing with generalization
 
+Apply the normative CD rules and exceptions in [the skill](../../SKILL.md), and applicable clean-code rules. These techniques are not automatic transformations or exemptions from standards. A directly observed rule violation does not require a runtime defect.
+
 Select a technique only when it addresses an evidenced cause. Apply it prospectively to new code where appropriate. For existing code, follow [refactoring safety](../refactoring-decisions.md). The following is original operational guidance keyed to the standard technique names.
 
 | Technique | Apply when / approach | Guardrail |

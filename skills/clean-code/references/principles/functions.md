@@ -1,8 +1,10 @@
 # Function heuristics
 
+Apply the normative CC rules and exceptions in [the skill](../../SKILL.md), and applicable clean-design rules. Diagnostic evidence thresholds explain heuristic findings; they do not waive a directly observed standards violation. New/affected code must comply unless justified; historical debt is scoped separately.
+
 This is a targeted review reference, not a checklist or permission to edit. Use only applicable entries; inspect actual contracts, consumers and counter-evidence. A heuristic match alone is not a defect. Preserve repository policy, compatibility and scope; establish impact and classify severity/confidence using [review standards](../review-standards.md). Cite only relevant identifiers; do not count overlapping findings twice. See [catalogue index](index.md) for attribution and full usage rules.
 
-No universal parameter-count limit or automatic signature rewrite follows from these entries.
+These book heuristics do not define a universal parameter limit. The installed skill separately mandates CC-10; apply that limit and its exception policy. Do not mechanically rewrite a fixed signature.
 
 | Code | Meaning | Applies when | Exclusions / counter-evidence | Evidence threshold | Example |
 | --- | --- | --- | --- | --- | --- |

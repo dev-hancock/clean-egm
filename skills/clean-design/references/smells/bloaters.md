@@ -1,5 +1,7 @@
 # Bloaters
 
+Apply the normative CD rules and exceptions in [the skill](../../SKILL.md), and applicable clean-code rules. These techniques are not automatic transformations or exemptions from standards. A directly observed rule violation does not require a runtime defect.
+
 Use when the evidence matches this category. These are diagnostic signals, not mandatory transformations. Technique names refer to the [catalogue](https://refactoring.guru/refactoring/techniques) and the local technique links in the Resolve entries. Open only the guide containing the selected remedy if details are needed.
 
 ## Long Method
@@ -7,7 +9,7 @@ Use when the evidence matches this category. These are diagnostic signals, not m
 - **Recognise and diagnose:** Multiple levels of abstraction, phases, branching or mutable intermediates obscure an operation. Incremental additions often hide separate decisions.
 - **Prevent:** Keep orchestration visible; express cohesive calculations and decisions as named operations. Prefer locals with a single meaning.
 - **Resolve:** [Extract Method](../techniques/composing-methods.md), [Extract Variable](../techniques/composing-methods.md), [Decompose Conditional](../techniques/simplifying-conditional-expressions.md) or [Replace Method with Method Object](../techniques/composing-methods.md) when local state is genuinely intertwined.
-- **Guardrails and verification:** Do not extract arbitrary blocks to meet a line limit; preserve evaluation order, early exits and side effects. A linear cohesive operation may be long.
+- **Guardrails and verification:** Apply CC-10; extract meaningful operations rather than arbitrary blocks. Preserve evaluation order, early exits and side effects. A long linear operation requires a concrete exception.
 
 Source: [Refactoring.Guru — Long Method](https://refactoring.guru/smells/long-method).
 
@@ -16,7 +18,7 @@ Source: [Refactoring.Guru — Long Method](https://refactoring.guru/smells/long-
 - **Recognise and diagnose:** Unrelated clusters of fields and methods, or independent reasons for change, indicate misplaced responsibilities.
 - **Prevent:** Identify owners before adding members; separate independent policies from coordination and I/O.
 - **Resolve:** [Extract Class](../techniques/moving-features-between-objects.md), [Move Method](../techniques/moving-features-between-objects.md), [Move Field](../techniques/moving-features-between-objects.md); consider [Extract Interface](../techniques/dealing-with-generalization.md) for genuinely distinct client contracts.
-- **Guardrails and verification:** Size alone is not proof. Keep cohesive state and invariants together; splitting an aggregate into collaborating fragments can weaken correctness.
+- **Guardrails and verification:** Exceeding CD-10 without a valid exception is noncompliance. Keep cohesive state and invariants together; a necessary aggregate boundary can justify a narrow exception where splitting would weaken correctness.
 
 Source: [Refactoring.Guru — Large Class](https://refactoring.guru/smells/large-class).
 
@@ -34,7 +36,7 @@ Source: [Refactoring.Guru — Primitive Obsession](https://refactoring.guru/smel
 - **Recognise and diagnose:** Callers struggle to supply ordered arguments, multiple flags or recurring groups; the operation may be doing unrelated work.
 - **Prevent:** Accept cohesive inputs, keep required dependencies explicit and avoid flags selecting unrelated operations.
 - **Resolve:** [Introduce Parameter Object](../techniques/simplifying-method-calls.md), [Preserve Whole Object](../techniques/simplifying-method-calls.md), [Remove Parameter](../techniques/simplifying-method-calls.md) or [Replace Parameter with Explicit Methods](../techniques/simplifying-method-calls.md).
-- **Guardrails and verification:** Do not bundle unrelated services or pass an oversized object merely to reduce arity. Explicit independent dependencies and cancellation parameters are legitimate.
+- **Guardrails and verification:** Do not bundle unrelated services or pass an oversized object merely to reduce arity. Explicit independent dependencies and cancellation parameters may justify a specific CC-10 exception; count them and explain the actual constraint.
 
 Source: [Refactoring.Guru — Long Parameter List](https://refactoring.guru/smells/long-parameter-list).
 

@@ -1,5 +1,7 @@
 # Additional design diagnostics
 
+Apply the normative CD rules and exceptions in [the skill](../SKILL.md), and applicable clean-code rules. These techniques are not automatic transformations or exemptions from standards. A directly observed rule violation does not require a runtime defect.
+
 Supplementary Clean Code-informed signals retained from the original clean-code diagnostic catalogue. Use the [canonical smell families](../SKILL.md) for named smells and techniques; this quick lookup preserves complementary practical signals.
 
 ## Functions, branching and effects

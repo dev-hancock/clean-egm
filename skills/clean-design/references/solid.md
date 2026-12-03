@@ -1,5 +1,7 @@
 # SOLID — Five Questions About a Design
 
+Apply the normative CD rules and exceptions in [the skill](../SKILL.md), and applicable clean-code rules. These techniques are not automatic transformations or exemptions from standards. A directly observed rule violation does not require a runtime defect.
+
 Original guidance based on Robert C. Martin, *Clean Architecture* (2017), Chapters 7–11. These principles help make a design easier to change; they do not prescribe a number of types or interfaces.
 
 ## Instructions

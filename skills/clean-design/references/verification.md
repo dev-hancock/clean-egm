@@ -1,5 +1,7 @@
 # Structural verification
 
+Apply the normative CD rules and exceptions in [the skill](../SKILL.md), and applicable clean-code rules. These techniques are not automatic transformations or exemptions from standards. A directly observed rule violation does not require a runtime defect.
+
 Select checks proportional to risk. Do not substitute a checklist for evidence.
 
 | Change | Evidence to seek |

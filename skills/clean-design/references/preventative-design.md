@@ -1,6 +1,8 @@
 # Preventative design
 
-Apply within authorised scope and controlling repository policy. Preserve observable contracts and approved architectural boundaries; advice is not permission to change them.
+Apply the normative CD rules and exceptions in [the skill](../SKILL.md), and applicable clean-code rules. These techniques are not automatic transformations or exemptions from standards. A directly observed rule violation does not require a runtime defect.
+
+Apply within authorised scope and controlling repository policy. Preserve observable contracts and approved architectural boundaries; the normative CD rules govern design; this reference is not permission to change contracts.
 
 Use for nontrivial implementation and design decisions. Apply these questions to the design before creating types, methods or interfaces.
 
@@ -31,7 +33,7 @@ For new mechanisms and interfaces, [existing capabilities and design justificati
 - **Duplication vs. speculative generality:** unify known shared rules; tolerate coincidental repetition until the common concept is established. Do not wait for a third occurrence of an already established critical invariant.
 - **Message chains vs. middle men:** introduce a meaningful operation or a stable boundary, not one forwarding member for every nested property.
 - **Switch statements vs. inheritance:** prefer an explicit exhaustive branch for a closed set; use composition when independently varying behaviour is real. Avoid class-per-enum-value designs without benefit.
-- **Data class vs. separation of concerns:** domain behaviour belongs with its owner, while transport contracts, read models and immutable projections can intentionally remain data-only.
+- **Data class vs. separation of concerns:** behaviour and invariants belong with their owner, while transport contracts, read models and immutable projections without owned invariants can intentionally remain data-only. Validated parser values are not exempt merely because they are internal.
 
 ## Implementation checkpoint
 

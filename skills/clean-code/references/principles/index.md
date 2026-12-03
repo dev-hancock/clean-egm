@@ -1,5 +1,7 @@
 # Review principles index
 
+Apply the normative CC rules and exceptions in [the skill](../../SKILL.md), and applicable clean-design rules. Diagnostic evidence thresholds explain heuristic findings; they do not waive a directly observed standards violation. New/affected code must comply unless justified; historical debt is scoped separately.
+
 Use this reviewer reference to investigate technical debt, inconsistencies, design drift, hidden complexity and probable defects. Guidance is language-agnostic. Principles support reasoning; they do not establish defects or severity by themselves.
 
 ## Source and attribution

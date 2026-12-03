@@ -1,5 +1,7 @@
 # Repository-specific standards
 
+Apply the normative CC rules and exceptions in [the skill](../../SKILL.md), and applicable clean-design rules. Diagnostic evidence thresholds explain heuristic findings; they do not waive a directly observed standards violation. New/affected code must comply unless justified; historical debt is scoped separately.
+
 This is a targeted review reference, not a checklist or permission to edit. Use only applicable entries; inspect actual contracts, consumers and counter-evidence. A heuristic match alone is not a defect. Preserve repository policy, compatibility and scope; establish impact and classify severity/confidence using [review standards](../review-standards.md). Cite only relevant identifiers; do not count overlapping findings twice. See [catalogue index](index.md) for attribution and full usage rules.
 
 These are areas to investigate, not pre-existing team policies or book codes. An actual finding must cite the repository's exact rule and source; never infer a policy from these examples.
